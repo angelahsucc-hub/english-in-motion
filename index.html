@@ -995,8 +995,8 @@ const Speech = (()=>{
       onSentence && onSentence(i);
       const u = new SpeechSynthesisUtterance(list[i]);
       if(voice){ u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-GB';
-      // 1× 對應母語者自然對話速度：引擎預設約 170 字／分鐘，聽起來偏慢，故整體乘上 1.15
-      u.rate = Math.min(2, rate * 1.15);
+      // 1× 對應自然對話速度：原速（1.0）手機實測偏慢、1.15 偏快，取中間 1.07
+      u.rate = Math.min(2, rate * 1.07);
       let finished = false;
       u.onend = ()=>{ if(finished || my!==token) return; finished = true; step(i+1); };
       u.onerror = e => {
