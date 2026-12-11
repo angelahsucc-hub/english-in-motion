@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English in Motion｜A little closer to your future.</title>
+<meta name="description" content="每天一點英文，離嚮往的未來更近一點。用通勤、午休的零碎時間，練習 IELTS 單字、聽讀與口說。">
+<meta name="theme-color" content="#FAF7F1">
+<style>
+/* =========================================================
+   Design tokens｜English in Motion v2
+   ========================================================= */
+:root{
+  /* color */
+  --bg:#FAF7F1; --paper:#FFFDF9; --cream:#F2ECE1; --line:#E7E0D3; --line-2:#D9D0C0;
+  --ink:#1E2924; --ink-2:#47524C; --muted:#7D8580;
+  --green:#2F4A3E; --green-2:#46665A; --sage:#9DB09A; --sage-soft:#E9EFE6;
+  --navy:#24324A; --brown:#A27B5C; --brown-soft:#F4ECE2;
+  --wrong:#B0603F; --wrong-soft:#F8EAE2; --hl:#F6E6B4;
+  /* type */
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif TC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  /* space & shape */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --r-sm:8px; --r:12px; --r-lg:16px;
+  --tab-h:60px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);letter-spacing:.01em;
+  padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}
+button:disabled{cursor:default}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green-2);outline-offset:3px;border-radius:6px}
+.en{font-family:var(--serif)}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+main{overflow-x:clip}  /* 翻卡動畫期間不產生水平捲動；clip 不會影響 sticky */
+
+/* ---------- type scale ---------- */
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);font-weight:600}
+.h1{font-size:21px;font-weight:600;line-height:1.4;margin:0;color:var(--ink)}
+.h2{font-size:17px;font-weight:600;line-height:1.45;margin:0;color:var(--ink)}
+.sub{font-size:14px;color:var(--muted);margin:4px 0 0;line-height:1.6}
+.small{font-size:14px}
+.tiny{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* ---------- header & tab bar ---------- */
+.site{padding-top:env(safe-area-inset-top)}
+.site-in{display:flex;align-items:center;justify-content:space-between;height:56px}
+.wordmark{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--green)}
+.wordmark b{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.01em}
+.wordmark i{font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--brown);display:inline-block;transform:translateY(-2px)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(250,247,241,.97);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:0 6px env(safe-area-inset-bottom);height:calc(var(--tab-h) + env(safe-area-inset-bottom))}
+.tabbar a{flex:1;max-width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;
+  color:var(--muted);font-size:11px;letter-spacing:.04em;position:relative}
+.tabbar a svg{width:22px;height:22px}
+.tabbar a.active{color:var(--green)}
+.tabbar a.active::before{content:"";position:absolute;top:0;width:20px;height:2px;border-radius:2px;background:var(--green)}
+.tabbar a.side{display:none}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .wrap{max-width:680px}
+  .site-in{height:72px}
+  .tabbar{position:static;height:auto;background:none;border:0;padding:0;gap:4px;justify-content:flex-end}
+  .tabbar a{flex:none;flex-direction:row;font-size:14px;gap:6px;padding:8px 12px;max-width:none;border-radius:999px}
+  .tabbar a svg{width:18px;height:18px}
+  .tabbar a.active{background:var(--sage-soft)}
+  .tabbar a.active::before{display:none}
+  .tabbar a.side{display:flex}
+}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r);
+  background:var(--green);color:#fff;font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none;
+  transition:background .2s var(--ease),transform .12s var(--ease),opacity .2s}
+.btn:hover{background:var(--green-2)}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.4;transform:none}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.secondary{background:transparent;color:var(--green);border:1px solid var(--line-2)}
+.btn.secondary:hover{background:var(--sage-soft)}
+.btn.warm{background:var(--brown)}
+.btn.danger{background:var(--wrong)}
+.btn.wide{width:100%}
+.btn.grow{flex:1}
+.tbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;color:var(--green);font-size:14px;font-weight:600;text-decoration:none}
+.tbtn svg{width:16px;height:16px}
+.ibtn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;color:var(--green);background:var(--paper);transition:background .2s}
+.ibtn:hover{background:var(--sage-soft)}
+.ibtn svg{width:20px;height:20px}
+.ibtn.sm{width:36px;height:36px}
+.ibtn.sm svg{width:16px;height:16px}
+.ibtn.on{color:var(--brown);border-color:var(--brown)}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--ink-2);text-decoration:none;font-size:14px;margin-left:-4px}
+.back svg{width:18px;height:18px}
+
+/* sticky action bar (thumb zone) */
+.actionbar{position:sticky;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));z-index:20;margin:var(--s5) -20px 0;padding:14px 20px 14px;
+  background:linear-gradient(to bottom,rgba(250,247,241,0),var(--bg) 22%)}
+.actionbar .row{display:flex;gap:10px}
+.actionbar .note{font-size:13px;color:var(--ink-2);margin:0 0 8px;line-height:1.5}
+.actionbar .note.warn{color:var(--wrong)}
+@media (min-width:900px){.actionbar{bottom:0}}
+
+/* ---------- surfaces ---------- */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+.divider{height:1px;background:var(--line);margin:var(--s5) 0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+.tag .dot{width:6px;height:6px;border-radius:50%}
+.lv1 .dot{background:var(--sage)} .lv2 .dot{background:var(--brown)} .lv3 .dot{background:var(--navy)}
+.bar{height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .5s var(--ease)}
+
+/* tabs (text, underline) */
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line)}
+.tabs button{min-height:44px;font-size:15px;color:var(--muted);position:relative;padding:0 2px}
+.tabs button.on{color:var(--ink);font-weight:600}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--green);border-radius:2px}
+.tabs .count{font-size:12px;color:var(--muted);margin-left:3px;font-weight:400}
+
+/* segmented (speed) */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{min-width:44px;min-height:34px;padding:0 10px;border-radius:999px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.seg button.on{background:var(--green);color:#fff}
+
+/* ---------- motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:perspective(900px) translateX(10px) rotateY(-8deg)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(176,96,63,.35)}70%{box-shadow:0 0 0 10px rgba(176,96,63,0)}100%{box-shadow:0 0 0 0 rgba(176,96,63,0)}}
+.view{animation:rise .32s var(--ease)}
+.rise{animation:rise .3s var(--ease) both}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+.home-top{padding:8px 0 4px}
+.greet{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.tagline{font-family:var(--serif);font-style:italic;font-size:28px;line-height:1.2;color:var(--green);margin:6px 0 6px;letter-spacing:-.005em}
+.tagline-zh{font-size:14px;color:var(--ink-2);margin:0}
+.today{margin-top:var(--s5);position:relative;overflow:hidden;padding:20px 20px 18px}
+.today .art{position:absolute;right:-6px;top:6px;width:160px;height:72px;opacity:.9;pointer-events:none}
+.today .art .hill{fill:var(--paper)}
+.today .t-title{font-size:19px;font-weight:600;line-height:1.4;margin:10px 0 2px;max-width:78%}
+.today .t-en{font-family:var(--serif);font-size:15px;color:var(--ink-2)}
+.today .t-meta{font-size:13px;color:var(--muted);margin:6px 0 16px}
+.modules{margin-top:var(--s5)}
+.mod{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 2px;text-decoration:none;border-bottom:1px solid var(--line);color:var(--ink)}
+.mod:first-of-type{border-top:1px solid var(--line)}
+.mod .mi{width:24px;height:24px;color:var(--green);flex:none}
+.mod .mt{flex:1;min-width:0}
+.mod .mt b{display:block;font-size:16px;font-weight:600}
+.mod .mt span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mod .mm{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mod .chev{width:16px;height:16px;color:var(--line-2);flex:none}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:var(--s6) 0 var(--s3)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;color:var(--green);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.empty-note{font-size:14px;color:var(--muted);background:var(--cream);border-radius:var(--r);padding:14px 16px;margin:0}
+.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.topic-row{display:block;text-align:left;padding:10px 0;min-height:44px}
+.topic-row .tr-top{display:flex;justify-content:space-between;font-size:14px}
+.topic-row .tr-top span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.topic-row .bar{margin-top:6px}
+.foot{margin:var(--s7) 0 var(--s5);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.foot a{color:var(--green);text-decoration:none;font-weight:600}
+
+/* =========================================================
+   PAGE HEADERS
+   ========================================================= */
+.phead{padding:4px 0 12px}
+.phead .h1{margin-top:2px}
+.progress-line{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.progress-line .bar{flex:1}
+.progress-line .pc{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.topic-select{position:relative;display:inline-flex;align-items:center}
+.topic-select select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;
+  padding:0 30px 0 14px;min-height:36px;font-size:13px;color:var(--ink-2);max-width:160px}
+.topic-select svg{position:absolute;right:10px;top:50%;margin-top:-7px;width:14px;height:14px;pointer-events:none;color:var(--muted)}
+
+/* =========================================================
+   VOCAB
+   ========================================================= */
+.wcard{margin-top:var(--s4);animation:cardIn .36s var(--ease) both;transform-origin:left center}
+.wcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.word-line{display:flex;align-items:center;gap:12px;margin:18px 0 2px;flex-wrap:wrap}
+.word{font-family:var(--serif);font-size:44px;line-height:1.05;color:var(--ink);letter-spacing:-.01em;word-break:break-word}
+.phon{font-size:14px;color:var(--ink-2);min-height:22px}
+.phon .ipa{font-family:"Lucida Sans Unicode","Arial Unicode MS",var(--sans);color:var(--brown)}
+.ask{font-size:14px;color:var(--muted);margin:16px 0 10px}
+.opts{display:grid;gap:8px}
+@media (min-width:600px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--paper);font-size:16px;transition:border-color .2s,background .2s,opacity .2s}
+.opt .k{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:12px;color:var(--muted);transition:all .2s}
+.opt:not(:disabled):hover{border-color:var(--green-2)}
+.opt:not(:disabled):active{background:var(--sage-soft)}
+.opt.right{border-color:var(--green-2);background:var(--sage-soft);animation:pop .4s var(--ease)}
+.opt.right .k{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{border-color:var(--wrong);background:var(--wrong-soft);animation:nudge .3s var(--ease)}
+.opt.wrong .k{background:var(--wrong);border-color:var(--wrong);color:#fff}
+.opt:disabled:not(.right):not(.wrong){opacity:.45}
+.verdict{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:var(--r);animation:rise .3s var(--ease) both}
+.verdict svg{width:20px;height:20px;flex:none;margin-top:2px}
+.verdict b{display:block;font-size:15px}
+.verdict span{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.verdict.ok{background:var(--sage-soft);color:var(--green)}
+.verdict.no{background:var(--wrong-soft);color:var(--wrong)}
+.reveal{margin-top:20px;animation:rise .36s .06s var(--ease) both}
+.meaning{font-size:20px;font-weight:600;color:var(--ink)}
+.blk{margin-top:18px}
+.blk-t{font-size:12px;letter-spacing:.12em;color:var(--brown);font-weight:600;margin-bottom:8px}
+.exl{display:flex;gap:10px;align-items:flex-start}
+.exl p{margin:0}
+.exl .e{font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--ink)}
+.exl .z{font-size:13px;color:var(--muted);margin-top:2px}
+.exl mark{background:none;color:var(--green);font-weight:600;box-shadow:inset 0 -2px 0 var(--sage)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-family:var(--serif);font-size:15px;background:var(--paper)}
+.chip svg{width:14px;height:14px;color:var(--green-2)}
+.cmp{border-left:2px solid var(--sage);padding:2px 0 2px 14px}
+.cmp .vs{font-family:var(--serif);font-size:18px;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmp .vs i{font-style:normal;font-family:var(--sans);font-size:12px;color:var(--muted)}
+.cmp .diff{font-size:14px;color:var(--ink-2);margin:6px 0 10px}
+.cmp .exl{margin-top:8px}
+.cmp .exl b{font-weight:600;color:var(--green)}
+.done-list{list-style:none;margin:0;padding:0}
+.done-list li{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
+.done-list li .w{font-family:var(--serif);font-size:18px;flex:1}
+.done-list li .z{font-size:13px;color:var(--muted)}
+.done-list li svg{width:18px;height:18px;flex:none}
+.done-list .ok svg{color:var(--green)} .done-list .no svg{color:var(--wrong)}
+.result-hero{text-align:left;padding:8px 0 4px}
+.result-hero .label{color:var(--green-2)}
+.result-hero h2{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.2;margin:8px 0 6px;color:var(--green)}
+.result-hero p{margin:0;color:var(--ink-2);font-size:15px}
+.result-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.result-nums b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.result-nums span{font-size:12px;color:var(--muted)}
+.empty{padding:40px 4px;text-align:left}
+.empty h2{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--green);margin:0 0 8px}
+.empty p{color:var(--ink-2);margin:0 0 20px}
+
+/* =========================================================
+   LIST ROWS (listen / speak)
+   ========================================================= */
+.rows{margin-top:var(--s4)}
+.lrow{display:flex;align-items:center;gap:14px;padding:16px 2px;min-height:72px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.lrow:first-child{border-top:1px solid var(--line)}
+.lrow .ln{font-family:var(--serif);font-size:22px;color:var(--brown);width:28px;flex:none}
+.lrow .lt{flex:1;min-width:0}
+.lrow .lt b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.3}
+.lrow .lt span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.lrow .ls{font-size:12px;color:var(--muted);text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.lrow .ls.ok{color:var(--green);font-weight:600}
+.resume{display:flex;align-items:center;gap:12px;margin-top:var(--s4);padding:14px 16px;border-radius:var(--r);background:var(--sage-soft);text-decoration:none;color:var(--green)}
+.resume b{display:block;font-size:15px}
+.resume span{font-size:13px;color:var(--ink-2)}
+.resume svg{width:18px;height:18px;margin-left:auto;flex:none}
+
+/* =========================================================
+   LISTEN
+   ========================================================= */
+.steps{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.steps .st{display:inline-flex;align-items:center;gap:6px}
+.steps .st i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-style:normal;font-size:11px}
+.steps .st.on{color:var(--ink);font-weight:600}
+.steps .st.on i{border-color:var(--green);background:var(--green);color:#fff}
+.steps .st.done i{border-color:var(--sage);background:var(--sage-soft);color:var(--green)}
+.steps .sep{width:14px;height:1px;background:var(--line-2)}
+.player{position:sticky;top:0;z-index:15;margin:16px -20px 0;padding:12px 20px 12px;background:rgba(250,247,241,.97);border-bottom:1px solid var(--line)}
+.pl-row{display:flex;align-items:center;gap:14px}
+.play{width:52px;height:52px;flex:none;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;transition:background .2s,transform .12s}
+.play:active{transform:scale(.96)}
+.play svg{width:22px;height:22px}
+.play.on{background:var(--brown)}
+.pl-info{flex:1;min-width:0}
+.pl-info b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.pl-info span{display:block;font-size:12px;color:var(--muted)}
+.track{display:flex;gap:3px;margin-top:12px}
+.track button{flex:1;height:24px;position:relative}
+.track button::after{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.track button.past::after{background:var(--sage)}
+.track button.cur::after{background:var(--brown);top:9px;height:6px}
+.pl-actions{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pl-actions .sp{flex:1}
+.text-area{margin-top:20px}
+.passage{font-family:var(--serif);font-size:18px;line-height:1.85;color:var(--ink)}
+.passage .s{cursor:pointer;border-radius:4px;padding:2px 1px;transition:background .25s,box-shadow .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.passage .s:hover{background:var(--cream)}
+.passage .s.cur{background:var(--hl);box-shadow:0 0 0 2px var(--hl)}
+.passage .s.ev{box-shadow:inset 0 -2px 0 var(--green-2);background:var(--sage-soft)}
+.passage .s.ev.cur{background:var(--hl)}
+.passage .s.flash{animation:flash 1.4s var(--ease)}
+@keyframes flash{0%,50%{background:var(--hl);box-shadow:0 0 0 4px var(--hl)}}
+.qbadge{display:inline-block;font:600 10px/16px var(--sans);letter-spacing:.04em;color:#fff;background:var(--green);border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:3px}
+.veil{border:1px dashed var(--line-2);border-radius:var(--r-lg);padding:22px 20px;text-align:left}
+.veil .lines{display:grid;gap:9px;margin-bottom:16px}
+.veil .lines i{display:block;height:6px;border-radius:3px;background:var(--cream)}
+.veil p{margin:0;color:var(--ink-2);font-size:15px}
+.veil .warn{margin-top:14px;padding:12px 14px;border-radius:var(--r);background:var(--brown-soft);color:var(--ink);font-size:14px;animation:rise .25s var(--ease)}
+.veil .warn .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.qsec{margin-top:var(--s6)}
+.qhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--s3)}
+.q{padding:18px 0;border-top:1px solid var(--line)}
+.q .qn{font-size:12px;color:var(--brown);letter-spacing:.06em;font-weight:600}
+.q .qt{font-family:var(--serif);font-size:18px;line-height:1.5;margin:6px 0 12px}
+.choices{display:grid;gap:8px}
+.choices.tf{grid-template-columns:repeat(3,1fr)}
+.choice{min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);text-align:left;font-size:15px;transition:all .2s}
+.choices.tf .choice{text-align:center;font-size:13px;letter-spacing:.04em;padding:8px 4px}
+.choice.sel{border-color:var(--green);background:var(--sage-soft);color:var(--green);font-weight:600}
+.choice.right{border-color:var(--green-2);background:var(--sage-soft);color:var(--green)}
+.choice.wrong{border-color:var(--wrong);background:var(--wrong-soft);color:var(--wrong)}
+.choice:disabled:not(.right):not(.wrong){opacity:.5}
+.gap{width:100%;max-width:300px;min-height:46px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper);font-size:16px}
+.gap:focus{outline:none;border-color:var(--green)}
+.gap.right{border-color:var(--green-2);background:var(--sage-soft)}
+.gap.wrong{border-color:var(--wrong);background:var(--wrong-soft)}
+.expl{margin-top:12px;padding:12px 14px;border-radius:var(--r);font-size:14px;line-height:1.6;animation:rise .3s var(--ease) both}
+.expl.ok{background:var(--sage-soft)}
+.expl.no{background:var(--wrong-soft)}
+.expl b{display:block;margin-bottom:2px}
+.expl .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
+.score-card{margin-top:var(--s5)}
+
+/* =========================================================
+   SPEAK
+   ========================================================= */
+.prompt-card{margin-top:12px;padding:18px 20px;border-radius:var(--r-lg);background:var(--cream)}
+.prompt-card .qtext{font-family:var(--serif);font-size:21px;line-height:1.35;color:var(--ink);margin-top:6px}
+.prompt-card ul{margin:10px 0 0;padding-left:18px;font-family:var(--serif);font-size:15px;color:var(--ink-2)}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:20px}
+.stepper button{text-align:left;min-height:44px;padding-top:2px}
+.stepper .sb{display:block;height:3px;border-radius:3px;background:var(--line);transition:background .3s}
+.stepper .sl{display:block;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.3}
+.stepper .done .sb{background:var(--sage)}
+.stepper .on .sb{background:var(--green)}
+.stepper .on .sl{color:var(--ink);font-weight:600}
+.step-intro{margin:18px 0 0}
+.step-intro b{font-size:17px}
+.step-intro p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+.zh-hint{margin-top:16px;font-size:15px;color:var(--ink-2);padding-left:12px;border-left:2px solid var(--brown)}
+.drop{margin-top:14px;min-height:88px;padding:12px;border-radius:var(--r);border:1px dashed var(--line-2);background:var(--paper);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;transition:all .25s}
+.drop.ok{border:1px solid var(--green-2);background:var(--sage-soft)}
+.drop .ph{font-size:14px;color:var(--muted);align-self:center}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tile{min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--paper);font-family:var(--serif);font-size:17px;
+  transition:transform .15s var(--ease),background .2s;animation:rise .2s var(--ease)}
+.tile:active{transform:scale(.97)}
+.drop .tile{background:var(--cream);border-color:var(--cream)}
+.drop .tile.bad{background:var(--wrong-soft);border-color:var(--wrong);color:var(--wrong)}
+.drop.ok .tile{background:var(--paper);border-color:var(--sage)}
+.fb{margin-top:12px;font-size:14px;padding:10px 14px;border-radius:var(--r);animation:rise .25s var(--ease)}
+.fb.ok{background:var(--sage-soft);color:var(--green)}
+.fb.no{background:var(--wrong-soft);color:var(--wrong)}
+.fb.info{background:var(--cream);color:var(--ink-2)}
+.script{font-family:var(--serif);font-size:19px;line-height:1.85;margin-top:16px}
+.script .s{cursor:pointer;border-radius:4px;padding:2px 1px;transition:background .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.script .s:hover{background:var(--cream)}
+.script .s.cur{background:var(--hl)}
+.script .kw{color:var(--green);font-weight:600;box-shadow:inset 0 -2px 0 var(--sage)}
+.script .blank{color:var(--brown);font-family:ui-monospace,Menlo,monospace;font-size:16px;letter-spacing:1px}
+.kw-lines{display:grid;gap:8px;margin-top:16px}
+.kw-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:left;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);transition:all .2s}
+.kw-line .n{font-size:12px;color:var(--muted);width:16px}
+.kw-line .k{font-family:var(--serif);font-size:16px;color:var(--green);background:var(--sage-soft);border-radius:4px;padding:0 6px}
+.kw-line.cur{border-color:var(--brown);background:#FFF9EC}
+.solo{margin-top:16px;padding:28px 20px;border-radius:var(--r-lg);background:var(--cream)}
+.solo .big{font-family:var(--serif);font-size:26px;color:var(--green)}
+.solo p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+.listen-row{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.rec{margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--line)}
+.rec .rh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.rec .rh b{font-size:15px}
+.rec .time{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rec .rbtns{display:flex;gap:10px}
+.rec .live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.rec .status{font-size:13px;color:var(--muted);margin:10px 0 0}
+.notice{margin-top:12px;padding:12px 14px;border-radius:var(--r);background:var(--brown-soft);font-size:14px;color:var(--ink);line-height:1.6}
+.notice b{display:block;color:var(--brown);margin-bottom:2px}
+
+/* ---------- sources ---------- */
+.src{list-style:none;margin:16px 0 0;padding:0}
+.src li{padding:14px 0;border-bottom:1px solid var(--line)}
+.src li:first-child{border-top:1px solid var(--line)}
+.src a{color:var(--green);font-weight:600;text-decoration:none}
+.src p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+.src small{display:block;color:var(--muted);font-size:12px;word-break:break-all;margin-top:2px}
+.prose{font-size:15px;color:var(--ink-2)}
+.prose li+li{margin-top:8px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 84px);transform:translate(-50%,10px);width:min(90vw,440px);
+  background:var(--ink);color:#fff;padding:12px 16px;border-radius:var(--r);font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){#toast{bottom:96px}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-in wrap">
+    <a class="wordmark" href="#home" aria-label="English in Motion 首頁"><b>English in Motion</b><i aria-hidden="true"></i></a>
+    <nav class="tabbar" aria-label="主選單">
+      <a href="#home" data-route="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span>今天</span></a>
+      <a href="#vocab" data-route="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 9h6M9 12.5h6M9 16h3"/></svg><span>單字</span></a>
+      <a href="#listen" data-route="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg><span>聽讀</span></a>
+      <a href="#speak" data-route="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg><span>口說</span></a>
+      <a href="#sources" data-route="sources" class="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10"/></svg><span>來源</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-home" class="view" hidden></section>
+  <section id="view-vocab" class="view" hidden></section>
+  <section id="view-listen" class="view" hidden></section>
+  <section id="view-speak" class="view" hidden></section>
+  <section id="view-sources" class="view" hidden></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   教材資料（v1 原樣保留；全部為原創教學內容）
+   ========================================================= */
+const TOPICS = [
+  {id:'daily',   name:'日常生活', en:'Daily Life'},
+  {id:'edu',     name:'教育',     en:'Education'},
+  {id:'tech',    name:'科技',     en:'Technology'},
+  {id:'env',     name:'環境',     en:'Environment'},
+  {id:'culture', name:'文化',     en:'Culture'},
+  {id:'media',   name:'媒體',     en:'Media'},
+  {id:'society', name:'社會議題', en:'Social Issues'},
+  {id:'research',name:'學術研究', en:'Academic Research'}
+];
+
+// 每個主題 6 字，依難度由易到難排列（前 2 字基礎、中 2 字中階、後 2 字進階）
+const WORDS = [
+  // 日常生活
+  {t:'daily', w:'commute', pos:'v. / n.', ipa:'/kəˈmjuːt/', zh:'通勤',
+   ex:'I commute to work by train, so I read on the way.', exZh:'我搭火車通勤上班，所以會在路上閱讀。',
+   col:['daily commute','commute to work'],
+   syn:{w:'travel', diff:'commute 指固定往返住家與工作或學校；travel 泛指任何移動或旅行。', ex:'She travels abroad twice a year.', exZh:'她一年出國旅行兩次。'}},
+  {t:'daily', w:'routine', pos:'n.', ipa:'/ruːˈtiːn/', zh:'例行公事；日常作息',
+   ex:'Exercise is part of my morning routine.', exZh:'運動是我早晨例行作息的一部分。',
+   col:['daily routine','establish a routine'],
+   syn:{w:'habit', diff:'routine 指一連串固定的安排或步驟；habit 指單一、常不自覺重複的習慣。', ex:'Biting your nails is a hard habit to break.', exZh:'咬指甲是很難改掉的習慣。'}},
+  {t:'daily', w:'affordable', pos:'adj.', ipa:'/əˈfɔːdəbl/', zh:'負擔得起的',
+   ex:'The city needs more affordable housing for young families.', exZh:'這座城市需要更多年輕家庭負擔得起的住宅。',
+   col:['affordable housing','an affordable price'],
+   syn:{w:'cheap', diff:'affordable 中性偏正面，強調價格合理；cheap 有時暗示品質差。', ex:'The shoes were cheap, but they fell apart in a month.', exZh:'那雙鞋很便宜，但一個月就壞了。'}},
+  {t:'daily', w:'convenience', pos:'n.', ipa:'/kənˈviːniəns/', zh:'便利',
+   ex:'Many people shop online for convenience.', exZh:'許多人為了方便而在網路上購物。',
+   col:['for convenience','at your convenience'],
+   syn:{w:'comfort', diff:'convenience 指省時、省力；comfort 指身心上的舒適。', ex:'The new sofa offers real comfort after a long day.', exZh:'忙了一整天後，新沙發真的很舒服。'}},
+  {t:'daily', w:'leisure', pos:'n.', ipa:'/ˈleʒə(r)/', zh:'閒暇',
+   ex:'Most of my leisure time is spent reading or hiking.', exZh:'我大部分的閒暇時間都在閱讀或健行。',
+   col:['leisure time','leisure activities'],
+   syn:{w:'recreation', diff:'leisure 指不用工作的空閒時間本身；recreation 指在空閒時為了放鬆而做的活動。', ex:'The park offers space for recreation.', exZh:'這座公園提供休閒活動的空間。'}},
+  {t:'daily', w:'sedentary', pos:'adj.', ipa:'/ˈsedntri/', zh:'久坐不動的',
+   ex:'A sedentary lifestyle increases the risk of heart disease.', exZh:'久坐不動的生活方式會提高罹患心臟病的風險。',
+   col:['a sedentary lifestyle','a sedentary job'],
+   syn:{w:'inactive', diff:'sedentary 特指久坐的生活或工作型態；inactive 泛指不活動或停止運作。', ex:'The account has been inactive for a year.', exZh:'這個帳號已經一年沒有使用了。'}},
+  // 教育
+  {t:'edu', w:'curriculum', pos:'n.', ipa:'/kəˈrɪkjələm/', zh:'課程（整體規劃）',
+   ex:'Coding has been added to the school curriculum.', exZh:'程式設計已被納入學校課程。',
+   col:['the national curriculum','curriculum design'],
+   syn:{w:'syllabus', diff:'curriculum 指整個學程或學校的課程規劃；syllabus 指單一科目的教學大綱。', ex:'The syllabus lists every reading for the course.', exZh:'教學大綱列出了這門課的所有閱讀資料。'}},
+  {t:'edu', w:'tuition', pos:'n.', ipa:'/tjuˈɪʃn/', zh:'學費；教學',
+   ex:'Tuition fees have risen sharply over the past decade.', exZh:'學費在過去十年大幅上漲。',
+   col:['tuition fees','private tuition'],
+   syn:{w:'fee', diff:'tuition 專指教學或學費；fee 泛指各種服務費用。', ex:'There is a small fee for parking.', exZh:'停車需支付一小筆費用。'}},
+  {t:'edu', w:'literacy', pos:'n.', ipa:'/ˈlɪtərəsi/', zh:'讀寫能力；素養',
+   ex:'Media literacy helps students judge online information.', exZh:'媒體素養幫助學生判斷網路資訊。',
+   col:['digital literacy','the literacy rate'],
+   syn:{w:'competence', diff:'literacy 原指讀寫能力，延伸為某領域的基本素養；competence 泛指能把事情做好的能力。', ex:'She showed great competence in managing the project.', exZh:'她在管理這個專案時展現了出色的能力。'}},
+  {t:'edu', w:'assess', pos:'v.', ipa:'/əˈses/', zh:'評估；評量',
+   ex:'Teachers assess students through projects as well as exams.', exZh:'老師除了考試，也透過專題來評量學生。',
+   col:['assess progress','assess the impact'],
+   syn:{w:'evaluate', diff:'兩者常可互換；assess 常用於判斷程度或數量，evaluate 較強調判斷價值或成效。', ex:'The study evaluates whether the programme was worth its cost.', exZh:'這項研究評估該計畫是否值得投入的成本。'}},
+  {t:'edu', w:'pedagogy', pos:'n.', ipa:'/ˈpedəɡɒdʒi/', zh:'教學法',
+   ex:'Her pedagogy focuses on discussion rather than lectures.', exZh:'她的教學法著重討論，而不是講授。',
+   col:['effective pedagogy','critical pedagogy'],
+   syn:{w:'methodology', diff:'pedagogy 專指教學的方法與理念；methodology 泛指任何領域（例如研究）的方法體系。', ex:'The paper explains its research methodology in detail.', exZh:'這篇論文詳細說明了研究方法。'}},
+  {t:'edu', w:'autonomy', pos:'n.', ipa:'/ɔːˈtɒnəmi/', zh:'自主權',
+   ex:'Online courses give learners more autonomy over when they study.', exZh:'線上課程讓學習者能更自主地決定學習時間。',
+   col:['learner autonomy','a degree of autonomy'],
+   syn:{w:'independence', diff:'autonomy 強調在某個範圍內自行決定的權力；independence 強調不依賴他人、不受控制。', ex:'Moving out gave him a sense of independence.', exZh:'搬出去住讓他有了獨立的感覺。'}},
+  // 科技
+  {t:'tech', w:'device', pos:'n.', ipa:'/dɪˈvaɪs/', zh:'裝置；設備',
+   ex:'Please switch off all electronic devices during the exam.', exZh:'考試期間請關閉所有電子裝置。',
+   col:['a mobile device','electronic devices'],
+   syn:{w:'gadget', diff:'device 是正式的通稱；gadget 指小巧新奇的電子小物，語氣較口語。', ex:'He loves buying the latest kitchen gadgets.', exZh:'他很愛買最新的廚房小工具。'}},
+  {t:'tech', w:'innovation', pos:'n.', ipa:'/ˌɪnəˈveɪʃn/', zh:'創新',
+   ex:'Innovation in battery technology has made electric cars cheaper.', exZh:'電池技術的創新讓電動車變得更便宜。',
+   col:['technological innovation','drive innovation'],
+   syn:{w:'invention', diff:'innovation 指把新想法改良或應用；invention 指創造出前所未有的東西。', ex:'The telephone was a remarkable invention.', exZh:'電話是一項了不起的發明。'}},
+  {t:'tech', w:'automate', pos:'v.', ipa:'/ˈɔːtəmeɪt/', zh:'使自動化',
+   ex:'Many banks have automated routine customer services.', exZh:'許多銀行已將例行的客戶服務自動化。',
+   col:['automate tasks','fully automated'],
+   syn:{w:'mechanise', diff:'automate 指由系統自動運作、減少人為操作；mechanise 指以機器取代人力或獸力。', ex:'Farming was largely mechanised in the twentieth century.', exZh:'農業在二十世紀大致完成了機械化。'}},
+  {t:'tech', w:'privacy', pos:'n.', ipa:'/ˈprɪvəsi/', zh:'隱私',
+   ex:'Users are increasingly worried about data privacy.', exZh:'使用者越來越擔心資料隱私。',
+   col:['data privacy','invade someone\u2019s privacy'],
+   syn:{w:'confidentiality', diff:'privacy 指個人不受打擾或監看的權利；confidentiality 指資訊必須保密的義務。', ex:'Doctors must respect patient confidentiality.', exZh:'醫師必須遵守病患資料保密原則。'}},
+  {t:'tech', w:'algorithm', pos:'n.', ipa:'/ˈælɡərɪðəm/', zh:'演算法',
+   ex:'The app uses an algorithm to recommend videos.', exZh:'這個應用程式用演算法推薦影片。',
+   col:['a search algorithm','a recommendation algorithm'],
+   syn:{w:'formula', diff:'algorithm 指解決問題的一連串步驟；formula 指一條固定的數學或化學公式。', ex:'Use this formula to calculate the area.', exZh:'用這個公式計算面積。'}},
+  {t:'tech', w:'obsolete', pos:'adj.', ipa:'/ˈɒbsəliːt/', zh:'過時的；淘汰的',
+   ex:'Fax machines have become largely obsolete.', exZh:'傳真機大致上已被淘汰。',
+   col:['become obsolete','render something obsolete'],
+   syn:{w:'outdated', diff:'obsolete 指已經不再被使用；outdated 指仍然存在，但已經不夠新。', ex:'The textbook contains some outdated statistics.', exZh:'這本教科書裡有一些過時的統計數字。'}},
+  // 環境
+  {t:'env', w:'pollution', pos:'n.', ipa:'/pəˈluːʃn/', zh:'污染',
+   ex:'Air pollution is a serious problem in many large cities.', exZh:'空氣污染是許多大城市的嚴重問題。',
+   col:['air pollution','reduce pollution'],
+   syn:{w:'contamination', diff:'pollution 多指環境大範圍受污染；contamination 指特定物質（如食物、水）被有害物混入。', ex:'The water was tested for bacterial contamination.', exZh:'這些水接受了細菌污染檢測。'}},
+  {t:'env', w:'recycle', pos:'v.', ipa:'/ˌriːˈsaɪkl/', zh:'回收再利用',
+   ex:'Our office recycles paper, glass and plastic.', exZh:'我們辦公室會回收紙類、玻璃和塑膠。',
+   col:['recycle waste','recycled materials'],
+   syn:{w:'reuse', diff:'recycle 指經過處理再製成新材料；reuse 指把原物直接再次使用。', ex:'You can reuse this bottle many times.', exZh:'這個瓶子可以重複使用很多次。'}},
+  {t:'env', w:'conservation', pos:'n.', ipa:'/ˌkɒnsəˈveɪʃn/', zh:'保育；節約',
+   ex:'Wildlife conservation depends on protecting natural habitats.', exZh:'野生動物保育仰賴保護自然棲地。',
+   col:['wildlife conservation','energy conservation'],
+   syn:{w:'preservation', diff:'conservation 指合理管理並持續使用資源；preservation 指維持原樣、避免改變。', ex:'The preservation of the old town attracts many tourists.', exZh:'舊城區的完整保存吸引了許多觀光客。'}},
+  {t:'env', w:'emission', pos:'n.', ipa:'/iˈmɪʃn/', zh:'排放（物）',
+   ex:'The government aims to cut carbon emissions by half.', exZh:'政府的目標是將碳排放減半。',
+   col:['carbon emissions','emission reduction'],
+   syn:{w:'discharge', diff:'emission 多指氣體、熱或光的排放；discharge 常指液體或廢水的排出。', ex:'The factory was fined for the discharge of waste water.', exZh:'這間工廠因排放廢水而被罰款。'}},
+  {t:'env', w:'sustainable', pos:'adj.', ipa:'/səˈsteɪnəbl/', zh:'可持續的；永續的',
+   ex:'Sustainable farming protects the soil for future generations.', exZh:'永續農業為後代保護土壤。',
+   col:['sustainable development','environmentally sustainable'],
+   syn:{w:'renewable', diff:'sustainable 指能長期維持而不耗盡資源；renewable 指能源或資源可以自然再生。', ex:'Solar power is a renewable source of energy.', exZh:'太陽能是一種再生能源。'}},
+  {t:'env', w:'biodiversity', pos:'n.', ipa:'/ˌbaɪəʊdaɪˈvɜːsəti/', zh:'生物多樣性',
+   ex:'Rainforests contain a remarkable level of biodiversity.', exZh:'雨林擁有極高的生物多樣性。',
+   col:['loss of biodiversity','protect biodiversity'],
+   syn:{w:'ecosystem', diff:'易混淆：biodiversity 指物種的多樣程度；ecosystem 指生物與環境互動形成的整體系統。', ex:'Pollution can damage an entire ecosystem.', exZh:'污染可能破壞整個生態系。'}},
+  // 文化
+  {t:'culture', w:'tradition', pos:'n.', ipa:'/trəˈdɪʃn/', zh:'傳統',
+   ex:'Eating rice dumplings is a Dragon Boat Festival tradition.', exZh:'吃粽子是端午節的傳統。',
+   col:['a family tradition','break with tradition'],
+   syn:{w:'custom', diff:'tradition 指世代相傳的信念或做法；custom 指某地區或群體約定俗成的行為習慣。', ex:'In many homes, it is the custom to remove your shoes at the door.', exZh:'在許多家庭，進門脫鞋是一種習俗。'}},
+  {t:'culture', w:'heritage', pos:'n.', ipa:'/ˈherɪtɪdʒ/', zh:'（文化）遺產',
+   ex:'The old temple is an important part of the city\u2019s heritage.', exZh:'這座古廟是這座城市文化遺產的重要部分。',
+   col:['cultural heritage','a heritage site'],
+   syn:{w:'legacy', diff:'heritage 指群體共同繼承的文化或歷史；legacy 指某人或某事件留下的影響。', ex:'The scientist left a lasting legacy in medicine.', exZh:'這位科學家在醫學領域留下了深遠的影響。'}},
+  {t:'culture', w:'diverse', pos:'adj.', ipa:'/daɪˈvɜːs/', zh:'多元的',
+   ex:'London has a diverse population from all over the world.', exZh:'倫敦有來自世界各地的多元人口。',
+   col:['culturally diverse','a diverse range of'],
+   syn:{w:'various', diff:'diverse 強調彼此差異大；various 只表示「好幾種」。', ex:'I visited various museums during the trip.', exZh:'我在旅途中參觀了好幾間博物館。'}},
+  {t:'culture', w:'assimilate', pos:'v.', ipa:'/əˈsɪməleɪt/', zh:'同化；融入',
+   ex:'Immigrants often assimilate into the local culture over time.', exZh:'移民通常會隨著時間融入當地文化。',
+   col:['assimilate into society','assimilate information'],
+   syn:{w:'integrate', diff:'assimilate 暗示逐漸失去原有文化、變得與主流相同；integrate 指融入社會，但可以保留原本的特色。', ex:'The programme helps newcomers integrate into the community.', exZh:'這項計畫幫助新移民融入社區。'}},
+  {t:'culture', w:'indigenous', pos:'adj.', ipa:'/ɪnˈdɪdʒənəs/', zh:'原住民的；本土的',
+   ex:'Many indigenous languages are now taught in local schools.', exZh:'許多原住民族語言現在在當地學校教授。',
+   col:['indigenous peoples','indigenous species'],
+   syn:{w:'native', diff:'indigenous 較正式，常用於族群與學術語境；native 較通用，也可以指出生地。', ex:'He is a native speaker of Spanish.', exZh:'他的母語是西班牙語。'}},
+  {t:'culture', w:'homogeneous', pos:'adj.', ipa:'/ˌhɒməˈdʒiːniəs/', zh:'同質的',
+   ex:'Some critics fear that globalisation will make cities more homogeneous.', exZh:'有些評論者擔心全球化會讓城市變得越來越相似。',
+   col:['a homogeneous group','culturally homogeneous'],
+   syn:{w:'uniform', diff:'homogeneous 指組成成分相同或相似；uniform 指形狀或程度完全一致、沒有變化。', ex:'The rooms were painted a uniform white.', exZh:'這些房間都漆成一致的白色。'}},
+  // 媒體
+  {t:'media', w:'headline', pos:'n.', ipa:'/ˈhedlaɪn/', zh:'（新聞）標題',
+   ex:'The story made headlines around the world.', exZh:'這則新聞登上了世界各地的頭條。',
+   col:['make headlines','a front-page headline'],
+   syn:{w:'title', diff:'headline 指新聞報導的標題；title 指書、電影或文章的名稱。', ex:'What is the title of your thesis?', exZh:'你的論文題目是什麼？'}},
+  {t:'media', w:'audience', pos:'n.', ipa:'/ˈɔːdiəns/', zh:'觀眾；受眾',
+   ex:'The programme attracts a young audience.', exZh:'這個節目吸引了年輕的觀眾。',
+   col:['a target audience','a wide audience'],
+   syn:{w:'spectator', diff:'audience 指觀看、收聽或閱讀的整體群眾；spectator 指在現場觀看比賽或活動的人。', ex:'Thousands of spectators watched the final match.', exZh:'數千名觀眾在現場觀看了決賽。'}},
+  {t:'media', w:'coverage', pos:'n.', ipa:'/ˈkʌvərɪdʒ/', zh:'（新聞）報導',
+   ex:'The election received extensive media coverage.', exZh:'這次選舉獲得了大量的媒體報導。',
+   col:['media coverage','live coverage'],
+   syn:{w:'report', diff:'coverage 指媒體對某事件的整體報導程度；report 指單一篇報導。', ex:'I read a report about the flood this morning.', exZh:'我今天早上讀了一篇關於水災的報導。'}},
+  {t:'media', w:'bias', pos:'n.', ipa:'/ˈbaɪəs/', zh:'偏見；偏差',
+   ex:'Readers should watch for bias in news reports.', exZh:'讀者應該留意新聞報導中的偏差。',
+   col:['media bias','unconscious bias'],
+   syn:{w:'prejudice', diff:'bias 指傾向某一方的偏差，可能是無意的；prejudice 指對某群體缺乏根據的負面看法，語氣更強。', ex:'Prejudice against older workers still exists.', exZh:'對年長員工的偏見仍然存在。'}},
+  {t:'media', w:'misinformation', pos:'n.', ipa:'/ˌmɪsɪnfəˈmeɪʃn/', zh:'錯誤資訊',
+   ex:'Misinformation spreads quickly on social media.', exZh:'錯誤資訊在社群媒體上傳播得很快。',
+   col:['spread misinformation','health misinformation'],
+   syn:{w:'disinformation', diff:'misinformation 指錯誤資訊，散布者未必有意；disinformation 指刻意製造來誤導他人的假資訊。', ex:'The campaign was accused of spreading disinformation.', exZh:'這個陣營被指控散布假訊息。'}},
+  {t:'media', w:'sensationalism', pos:'n.', ipa:'/senˈseɪʃənəlɪzəm/', zh:'煽情手法；譁眾取寵',
+   ex:'Some tabloids rely on sensationalism to sell copies.', exZh:'有些小報靠聳動煽情的手法提高銷量。',
+   col:['media sensationalism','be accused of sensationalism'],
+   syn:{w:'exaggeration', diff:'sensationalism 指媒體刻意用聳動手法吸引注意的作風；exaggeration 指把事情說得比實際更誇大。', ex:'It is no exaggeration to say the film changed my life.', exZh:'說這部電影改變了我的人生，一點也不誇張。'}},
+  // 社會議題
+  {t:'society', w:'unemployment', pos:'n.', ipa:'/ˌʌnɪmˈplɔɪmənt/', zh:'失業',
+   ex:'Youth unemployment rose during the economic crisis.', exZh:'經濟危機期間，青年失業率上升。',
+   col:['the unemployment rate','youth unemployment'],
+   syn:{w:'redundancy', diff:'unemployment 指沒有工作的整體狀態；redundancy（英式用法）指因職位裁撤而被解雇。', ex:'The factory closure led to 200 redundancies.', exZh:'工廠關閉導致 200 人被裁員。'}},
+  {t:'society', w:'inequality', pos:'n.', ipa:'/ˌɪnɪˈkwɒləti/', zh:'不平等',
+   ex:'Income inequality has widened in many countries.', exZh:'許多國家的所得不平等擴大了。',
+   col:['income inequality','gender inequality'],
+   syn:{w:'discrimination', diff:'inequality 指資源或機會分配不均的狀況；discrimination 指因身分而不公平對待他人的行為。', ex:'The company has a clear policy against discrimination.', exZh:'這間公司有明確的反歧視政策。'}},
+  {t:'society', w:'urbanisation', pos:'n.', ipa:'/ˌɜːbənaɪˈzeɪʃn/', zh:'都市化',
+   ex:'Rapid urbanisation has put pressure on public transport.', exZh:'快速都市化對大眾運輸造成壓力。',
+   col:['rapid urbanisation','the process of urbanisation'],
+   syn:{w:'development', diff:'urbanisation 特指人口移入城市、城市擴張；development 泛指經濟或地區的發展。', ex:'The region has seen rapid economic development.', exZh:'這個地區經歷了快速的經濟發展。'}},
+  {t:'society', w:'welfare', pos:'n.', ipa:'/ˈwelfeə(r)/', zh:'福利；福祉',
+   ex:'The government spends a large share of its budget on welfare.', exZh:'政府將很大一部分預算用在社會福利上。',
+   col:['social welfare','animal welfare'],
+   syn:{w:'wellbeing', diff:'welfare 常指政府提供的福利制度或整體福祉；wellbeing 指個人的身心健康與快樂。', ex:'Regular exercise improves mental wellbeing.', exZh:'規律運動能改善心理健康。'}},
+  {t:'society', w:'marginalise', pos:'v.', ipa:'/ˈmɑːdʒɪnəlaɪz/', zh:'使邊緣化',
+   ex:'Older workers can feel marginalised by new technology.', exZh:'年長員工可能因新科技而感到被邊緣化。',
+   col:['marginalised groups','feel marginalised'],
+   syn:{w:'exclude', diff:'marginalise 指讓某人變得不重要、沒有影響力；exclude 指直接不讓某人參與。', ex:'Children under 12 are excluded from the competition.', exZh:'12 歲以下的兒童不能參加這項比賽。'}},
+  {t:'society', w:'demographic', pos:'adj. / n.', ipa:'/ˌdeməˈɡræfɪk/', zh:'人口結構的；（特定）族群',
+   ex:'An ageing population is a major demographic challenge.', exZh:'人口老化是一項重大的人口結構挑戰。',
+   col:['demographic change','a target demographic'],
+   syn:{w:'population', diff:'demographic 指人口的結構與特徵，或某一族群；population 指人口總數或全體居民。', ex:'The population of the city is about two million.', exZh:'這座城市的人口約兩百萬。'}},
+  // 學術研究
+  {t:'research', w:'evidence', pos:'n.', ipa:'/ˈevɪdəns/', zh:'證據',
+   ex:'There is strong evidence that sleep affects memory.', exZh:'有強力的證據顯示睡眠會影響記憶。',
+   col:['strong evidence','provide evidence'],
+   syn:{w:'proof', diff:'evidence 指支持某種說法的資料，可強可弱；proof 指足以證明為真的確證。', ex:'There is no proof that he was there.', exZh:'沒有確證顯示他當時在場。'}},
+  {t:'research', w:'hypothesis', pos:'n.', ipa:'/haɪˈpɒθəsɪs/', zh:'假說',
+   ex:'The researchers tested the hypothesis that music improves focus.', exZh:'研究人員檢驗了「音樂能提升專注力」這個假說。',
+   col:['test a hypothesis','support a hypothesis'],
+   syn:{w:'theory', diff:'hypothesis 指尚待驗證的預測；theory 指經大量證據支持、能解釋現象的系統性理論。', ex:'Darwin\u2019s theory of evolution changed biology.', exZh:'達爾文的演化論改變了生物學。'}},
+  {t:'research', w:'significant', pos:'adj.', ipa:'/sɪɡˈnɪfɪkənt/', zh:'顯著的；重大的',
+   ex:'The study found a significant difference between the two groups.', exZh:'研究發現兩組之間有顯著差異。',
+   col:['statistically significant','a significant impact'],
+   syn:{w:'important', diff:'在學術寫作中 significant 常指「統計上顯著」；important 只表示重要，沒有統計含意。', ex:'It is important to read the instructions carefully.', exZh:'仔細閱讀說明很重要。'}},
+  {t:'research', w:'correlation', pos:'n.', ipa:'/ˌkɒrəˈleɪʃn/', zh:'相關性',
+   ex:'There is a correlation between income and life expectancy.', exZh:'收入與平均壽命之間存在相關性。',
+   col:['a strong correlation','a positive correlation'],
+   syn:{w:'causation', diff:'易混淆：correlation 指兩件事一起變動；causation 指一件事直接造成另一件事。相關不等於因果。', ex:'The study could not establish causation.', exZh:'這項研究無法確立因果關係。'}},
+  {t:'research', w:'empirical', pos:'adj.', ipa:'/ɪmˈpɪrɪkl/', zh:'實證的',
+   ex:'The theory lacks empirical support.', exZh:'這個理論缺乏實證支持。',
+   col:['empirical evidence','empirical research'],
+   syn:{w:'experimental', diff:'empirical 指基於觀察或資料；experimental 特指透過控制實驗得到的，也可指「試驗階段的」。', ex:'The drug is still at an experimental stage.', exZh:'這種藥物仍處於試驗階段。'}},
+  {t:'research', w:'paradigm', pos:'n.', ipa:'/ˈpærədaɪm/', zh:'典範；範式',
+   ex:'The internet created a new paradigm for communication.', exZh:'網際網路為溝通創造了新的範式。',
+   col:['a paradigm shift','the dominant paradigm'],
+   syn:{w:'model', diff:'paradigm 指一個領域整體的思考框架；model 指用來說明或預測的具體模型。', ex:'The researchers built a model to predict traffic.', exZh:'研究人員建立了一個預測交通流量的模型。'}}
+].map((w,i)=>{ const idxInTopic = i % 6; return Object.assign(w,{id:w.w, lv: idxInTopic<2?1:idxInTopic<4?2:3}); });
+
+const LEVELS = {1:'基礎',2:'中階',3:'進階'};
+
+// 聽讀短文（原創、情境虛構）
+const PASSAGES = [
+  {id:'p1', lv:1, topic:'日常生活・工作', title:'The Four-Day Week Trial', zh:'週休三日的試驗',
+   s:[
+    'Last year, a small design company decided to test a four-day working week for six months.',
+    'Staff were expected to complete the same amount of work, but they had every Friday off.',
+    'At first, the managers were worried that clients would complain about slower replies.',
+    'However, the number of complaints actually fell during the trial.',
+    'Employees said they felt less tired and spent their extra day on exercise, family and hobbies.',
+    'Not everything was positive, though.',
+    'Some workers found that their four working days became longer and more stressful.',
+    'To solve this, the company cut the number of weekly meetings from five to two.',
+    'When the trial ended, eighty per cent of the staff voted to keep the new schedule.',
+    'The company now plans to review the system again next year.'
+   ],
+   q:[
+    {type:'gap', q:'Weekly meetings were reduced from five to ______.', a:['two','2'], ev:7, zh:'第 8 句：cut the number of weekly meetings from five to two。'},
+    {type:'tfng', q:'Clients complained more often during the trial.', a:'FALSE', ev:3, zh:'第 4 句說投訴數量反而「下降」（fell），與題目相反，所以是 FALSE。'},
+    {type:'tfng', q:'Most employees wanted to continue the four-day week.', a:'TRUE', ev:8, zh:'第 9 句：80% 的員工投票保留新制度，代表大多數人想繼續。'},
+    {type:'tfng', q:'The company\u2019s profits increased during the trial.', a:'NOT GIVEN', ev:null, zh:'全文只提到投訴、疲勞與會議，沒有提到利潤，所以是 NOT GIVEN。'}
+   ]},
+  {id:'p2', lv:2, topic:'教育・科技', title:'Learning Languages with Apps', zh:'用 App 學語言',
+   s:[
+    'Millions of people now use smartphone apps to learn a new language.',
+    'These apps are popular because they are cheap, flexible and often designed like games.',
+    'Users earn points for daily practice, which encourages them to study a little every day.',
+    'However, some teachers argue that apps are better at teaching vocabulary than real conversation.',
+    'Learners may remember hundreds of words but still struggle to respond quickly when someone speaks to them.',
+    'In one small survey, most regular app users said they felt confident reading simple texts.',
+    'Far fewer said they felt ready to hold a conversation with a native speaker.',
+    'Many experts therefore recommend combining apps with speaking practice, such as joining a conversation group or talking with an online tutor.',
+    'Used in this way, apps can be a useful starting point rather than a complete course.'
+   ],
+   q:[
+    {type:'mcq', q:'According to the text, why are language apps popular?', opts:['They are approved by universities.','They are inexpensive and flexible.','They guarantee fluency.','They replace teachers completely.'], a:1, ev:1, zh:'第 2 句：cheap, flexible，換句話說就是 inexpensive and flexible。'},
+    {type:'tfng', q:'Some teachers believe apps teach vocabulary better than conversation.', a:'TRUE', ev:3, zh:'第 4 句與題目意思相同：apps are better at teaching vocabulary than real conversation。'},
+    {type:'tfng', q:'Most app users in the survey felt ready to talk with native speakers.', a:'FALSE', ev:6, zh:'第 7 句：Far fewer（少得多的人）覺得準備好與母語者對話，所以與題目相反。'},
+    {type:'gap', q:'Experts suggest joining a conversation ______.', a:['group'], ev:7, zh:'第 8 句：joining a conversation group。'}
+   ]},
+  {id:'p3', lv:2, topic:'環境・城市', title:'Cooling Down Hot Cities', zh:'替炎熱的城市降溫',
+   s:[
+    'On hot summer days, city centres are often several degrees warmer than the surrounding countryside.',
+    'This effect, known as the urban heat island, happens because roads and buildings absorb heat during the day and release it slowly at night.',
+    'Air conditioners make the problem worse, as they push warm air back onto the streets.',
+    'Several cities are now testing low-cost solutions.',
+    'One approach is to paint roofs white, which reflects sunlight instead of absorbing it.',
+    'Another is to plant more trees, since their shade and the water they release help cool the air.',
+    'Green roofs, covered with plants, can also reduce the temperature inside buildings.',
+    'These measures are not only about comfort.',
+    'During heatwaves, high night-time temperatures can be dangerous for elderly people, who have fewer chances to recover from the heat of the day.'
+   ],
+   q:[
+    {type:'gap', q:'Roads and buildings release heat slowly at ______.', a:['night'], ev:1, zh:'第 2 句：absorb heat during the day and release it slowly at night。'},
+    {type:'mcq', q:'Why are white roofs useful?', opts:['They absorb sunlight.','They reflect sunlight.','They are cheaper to build.','They produce electricity.'], a:1, ev:4, zh:'第 5 句：reflects sunlight instead of absorbing it。'},
+    {type:'tfng', q:'Air conditioners help to lower street temperatures.', a:'FALSE', ev:2, zh:'第 3 句說冷氣會把熱空氣排到街上，讓問題更嚴重（make the problem worse）。'},
+    {type:'tfng', q:'Green roofs are more expensive than white roofs.', a:'NOT GIVEN', ev:null, zh:'文中提到綠屋頂可以降低室內溫度，但沒有比較兩者的價格。'}
+   ]},
+  {id:'p4', lv:3, topic:'學術研究', title:'Why Replication Matters', zh:'為什麼「重複驗證」很重要',
+   s:[
+    'In science, a single study is rarely enough to establish a reliable finding.',
+    'Results become convincing only when other researchers repeat the experiment and obtain similar outcomes, a process known as replication.',
+    'In recent years, several fields, particularly psychology, have faced what is often called a replication crisis.',
+    'When researchers attempted to repeat well-known studies, a considerable number failed to produce the original results.',
+    'There are several explanations for this.',
+    'Small sample sizes can produce results that appear significant purely by chance.',
+    'In addition, journals have traditionally preferred to publish positive findings, so studies that found no effect often remained unpublished.',
+    'In response, many researchers now pre-register their studies, publicly stating their hypothesis and methods before collecting any data.',
+    'This makes it harder to change the research question after seeing the results.',
+    'Although these reforms require extra time, supporters argue that they will make published research more trustworthy.'
+   ],
+   q:[
+    {type:'tfng', q:'Psychology is the only field affected by the replication crisis.', a:'FALSE', ev:2, zh:'第 3 句：several fields, particularly psychology，心理學只是其中特別明顯的一個，不是唯一。'},
+    {type:'mcq', q:'Which reason for failed replications is mentioned?', opts:['Researchers collected too much data.','Small samples can produce results by chance.','Journals published only negative findings.','Experiments were repeated too often.'], a:1, ev:5, zh:'第 6 句：Small sample sizes can produce results that appear significant purely by chance。'},
+    {type:'gap', q:'Before collecting data, many researchers now ______ their studies. (one word)', a:['pre-register','preregister','pre register'], ev:7, zh:'第 8 句：many researchers now pre-register their studies。'},
+    {type:'tfng', q:'Supporters believe the reforms will make research more trustworthy.', a:'TRUE', ev:9, zh:'第 10 句：supporters argue that they will make published research more trustworthy。'}
+   ]}
+];
+
+// 口說題（原創示範答案；[ ] 內為關鍵字）
+const TASKS = [
+  {id:'t1', part:'Part 1', title:'Study habits', zh:'讀書習慣',
+   q:'Do you prefer studying in the morning or in the evening? Why?',
+   tip:'Part 1 回答約 20–30 秒：先給答案，再給一個理由，最後補一句例子。',
+   s:[
+    'I\u2019d say I prefer studying in the [morning], mainly because my [mind] feels much [clearer] after a good night\u2019s sleep.',
+    'In the evening, I\u2019m usually [exhausted] after work, so it\u2019s [hard] to [concentrate] on anything difficult.',
+    'That said, I often [review] vocabulary on my [commute] home, since it doesn\u2019t require much [energy].'
+   ],
+   build:[
+    {chunks:['I\u2019d say','I prefer studying','in the morning,','mainly because','my mind feels','much clearer','after a good night\u2019s sleep.'], zh:'我會說我比較喜歡早上讀書，主要是因為睡飽之後頭腦清楚很多。'},
+    {chunks:['In the evening,','I\u2019m usually exhausted','after work,','so it\u2019s hard','to concentrate','on anything difficult.'], zh:'晚上下班後我通常很累，所以很難專心處理困難的內容。'}
+   ]},
+  {id:'t2', part:'Part 2', title:'A skill you learned', zh:'一項自學的技能',
+   q:'Describe a skill you learned outside school.',
+   cue:['what the skill is','how you learned it','how long it took','and explain how this skill has helped you'],
+   tip:'Part 2 有 1 分鐘準備，接著說 1–2 分鐘。依照提示卡的四點依序說，比較不會卡住。',
+   s:[
+    'I\u2019d like to talk about [cooking], a skill I [picked up] on my own about three years ago.',
+    'When I first [moved out], I realised I was spending far too much [money] on takeaways.',
+    'So I started [watching] short cooking [videos] online and [practising] simple dishes at the weekend.',
+    'It took me roughly six [months] before I felt [confident] cooking for friends.',
+    'Looking back, it has helped me [save] money and eat more [healthily].',
+    'More importantly, it taught me that I can [learn] almost anything if I [break] it into small steps.'
+   ],
+   build:[
+    {chunks:['So I started','watching short cooking videos','online','and practising','simple dishes','at the weekend.'], zh:'所以我開始在網路上看短的料理影片，並在週末練習做簡單的菜。'},
+    {chunks:['More importantly,','it taught me','that I can learn','almost anything','if I break it','into small steps.'], zh:'更重要的是，它讓我知道只要把事情拆成小步驟，幾乎什麼都學得會。'}
+   ]},
+  {id:'t3', part:'Part 3', title:'Technology and teachers', zh:'科技與教師',
+   q:'Do you think technology will replace teachers in the future?',
+   tip:'Part 3 要表達觀點並說明理由。常用結構：表明立場 → 一方面 → 另一方面 → 總結。',
+   s:[
+    'Personally, I don\u2019t think technology will [replace] teachers [entirely], although it will certainly [change] their role.',
+    'On the one hand, online platforms can [deliver] information more [efficiently] than a traditional lecture.',
+    'On the other hand, learning is not just about [information]; students also need [motivation], [feedback] and someone who [understands] them.',
+    'So in my view, teachers will increasingly act as [guides] rather than simply [sources] of knowledge.'
+   ],
+   build:[
+    {chunks:['Personally,','I don\u2019t think','technology will replace','teachers entirely,','although it will certainly','change their role.'], zh:'我個人不認為科技會完全取代老師，雖然它一定會改變老師的角色。'},
+    {chunks:['So in my view,','teachers will','increasingly act','as guides','rather than simply','sources of knowledge.'], zh:'所以我認為，老師會越來越像引導者，而不只是知識的來源。'}
+   ]}
+];
+
+const STAGES = [
+  {n:1, name:'完整講稿', hint:'看著完整講稿，跟著示範一句一句念。點任何一句可以重聽。'},
+  {n:2, name:'關鍵字挖空', hint:'關鍵字只剩第一個字母。試著自己補上，再按播放對照。'},
+  {n:3, name:'只剩關鍵字', hint:'每句只留下關鍵字。看著關鍵字，用自己的話把句子說完整。'},
+  {n:4, name:'獨立口說', hint:'沒有任何提示了。錄下你的回答，再播放出來聽聽看。'}
+];
+
+const WBY = Object.fromEntries(WORDS.map(w=>[w.id,w]));
+const PBY = Object.fromEntries(PASSAGES.map(p=>[p.id,p]));
+const TBY = Object.fromEntries(TASKS.map(t=>[t.id,t]));
+const TOPIC_BY = Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+
+const STEP_NAMES = ['組句','跟讀','挖空','關鍵字','獨立口說'];
+
+/* =========================================================
+   工具
+   ========================================================= */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+function h(tag, a, ...kids){
+  const el = document.createElement(tag);
+  if(a) for(const k in a){
+    const v = a[k];
+    if(v==null || v===false) continue;
+    if(k==='class') el.className = v;
+    else if(k==='text') el.textContent = v;
+    else if(k==='html') el.innerHTML = v;
+    else if(k.startsWith('on') && typeof v==='function') el.addEventListener(k.slice(2), v);
+    else if(v===true) el.setAttribute(k,'');
+    else el.setAttribute(k, v);
+  }
+  for(const kid of kids.flat(Infinity)){
+    if(kid==null || kid===false || kid==='') continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+const smooth = () => mq.matches ? 'auto' : 'smooth';
+// 結果數字用的精簡時間：不到 1 秒顯示「—」，一分鐘以上四捨五入到分鐘
+function fmtShort(sec){
+  sec = Math.max(0, Math.round(sec||0));
+  if(sec < 1) return '—';
+  if(sec < 60) return sec+' 秒';
+  return Math.round(sec/60)+' 分鐘';
+}
+function fmtDur(sec){
+  sec = Math.max(0, Math.round(sec||0));
+  if(sec < 60) return sec+' 秒';
+  const m = Math.floor(sec/60), r = sec%60;
+  return r ? m+' 分 '+r+' 秒' : m+' 分鐘';
+}
+const SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const ICON = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.8v12.4a.9.9 0 001.4.75l9.6-6.2a.9.9 0 000-1.5L9.4 5.05A.9.9 0 008 5.8z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>',
+  speaker:'<svg '+SV+'><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>',
+  replay:'<svg '+SV+'><path d="M4 12a8 8 0 108-8 8 8 0 00-5.7 2.3L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>',
+  restart:'<svg '+SV+'><path d="M6 5v14"/><path d="M19 5.5v13L9.5 12z"/></svg>',
+  star:'<svg '+SV+'><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg>',
+  starOn:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg>',
+  chev:'<svg '+SV+'><path d="M9 5l7 7-7 7"/></svg>',
+  down:'<svg '+SV+'><path d="M6 9l6 6 6-6"/></svg>',
+  back:'<svg '+SV+'><path d="M15 5l-7 7 7 7"/></svg>',
+  arrow:'<svg '+SV+'><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  check:'<svg '+SV+'><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>',
+  cross:'<svg '+SV+'><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+  mic:'<svg '+SV+'><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>',
+  words:'<svg '+SV+'><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 9h6M9 12.5h6M9 16h3"/></svg>',
+  listen:'<svg '+SV+'><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg>',
+  speak:'<svg '+SV+'><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg>'
+};
+function ibtn(icon, label, onclick, cls='ibtn'){ return h('button',{type:'button',class:cls,'aria-label':label,title:label,html:ICON[icon],onclick}); }
+
+let toastTimer = null;
+function toast(msg, ms){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), ms || Math.min(8000, 2200 + msg.length*55));
+}
+
+/* =========================================================
+   瀏覽器儲存（與 v1 相容：同一個 key，新增欄位）
+   ========================================================= */
+const KEY = 'englishInMotion.v1';
+const isObj = v => v && typeof v==='object' && !Array.isArray(v);
+const num = (v,min,max,def=0) => { v = +v; return Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : def; };
+let storageOK = true;
+function freshState(){ return {words:{}, review:{}, fav:[], passages:{}, speaking:{}, rate:1, stats:{seconds:0}, round:null, draft:{listen:null, speak:null}, topic:'all'}; }
+function load(){
+  const base = freshState();
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return base;
+    const d = JSON.parse(raw);
+    if(!isObj(d)) return base;
+    // ---- v1 欄位 ----
+    if(isObj(d.words)) for(const k in d.words){ const r=d.words[k]; if(WBY[k] && isObj(r)) base.words[k]={n:num(r.n,0,1e6), c:num(r.c,0,1e6)}; }
+    if(isObj(d.review)) for(const k in d.review){ if(WBY[k]) base.review[k] = num(d.review[k],0,1); }
+    if(Array.isArray(d.fav)) base.fav = [...new Set(d.fav.filter(k=>WBY[k]))];
+    if(isObj(d.passages)) for(const k in d.passages){ const r=d.passages[k]; if(PBY[k] && isObj(r)) base.passages[k]={best:num(r.best,0,PBY[k].q.length), last:num(r.last,0,PBY[k].q.length), total:PBY[k].q.length}; }
+    if(isObj(d.speaking)) for(const k in d.speaking){ const r=d.speaking[k]; if(TBY[k] && isObj(r)) base.speaking[k]={max:num(r.max,0,4), built:num(r.built,0,TBY[k].build.length)}; }
+    if([0.75,1,1.25].includes(d.rate)) base.rate = d.rate;
+    // ---- v2 新增欄位 ----
+    if(isObj(d.stats)) base.stats.seconds = num(d.stats.seconds,0,1e8);
+    if(d.topic==='all' || TOPIC_BY[d.topic]) base.topic = d.topic;
+    const r = d.round;
+    if(isObj(r) && ['learn','review','fav'].includes(r.mode) && Array.isArray(r.ids)){
+      const ids = r.ids.filter(k=>WBY[k]).slice(0,20);
+      if(ids.length){
+        const res = Array.isArray(r.res) ? r.res.slice(0,ids.length).map((x,i)=>isObj(x)&&x.id===ids[i] ? {id:x.id,right:!!x.right} : null) : [];
+        const cut = res.indexOf(null);
+        base.round = {mode:r.mode, topic:(r.topic==='all'||TOPIC_BY[r.topic])?r.topic:'all', ids, i:num(Math.round(r.i),0,ids.length),
+          res: cut<0 ? res : res.slice(0,cut), added:num(r.added,0,20), sec:num(r.sec,0,1e6), done:!!r.done};
+        if(base.round.i > base.round.res.length) base.round.i = base.round.res.length;
+      }
+    }
+    if(isObj(d.draft)){
+      const L0 = d.draft.listen;
+      if(isObj(L0) && PBY[L0.pid]){
+        const p = PBY[L0.pid], answers = {};
+        if(isObj(L0.answers)) p.q.forEach((q,i)=>{ const a = L0.answers[i]; if(a==null) return;
+          if(q.type==='gap' && typeof a==='string') answers[i]=a.slice(0,40);
+          else if(q.type==='tfng' && ['TRUE','FALSE','NOT GIVEN'].includes(a)) answers[i]=a;
+          else if(q.type==='mcq' && Number.isInteger(a) && a>=0 && a<q.opts.length) answers[i]=a; });
+        base.draft.listen = {pid:L0.pid, answers, mode:L0.mode==='read'?'read':'listen', graded:!!L0.graded, sec:num(L0.sec,0,1e6)};
+      }
+      const S0 = d.draft.speak;
+      if(isObj(S0) && TBY[S0.tid]){
+        base.draft.speak = {tid:S0.tid, step:num(Math.round(S0.step),1,5,1), b:num(Math.round(S0.b),0,TBY[S0.tid].build.length-1), sec:num(S0.sec,0,1e6), recs:num(S0.recs,0,999), done:!!S0.done};
+      }
+    }
+    return base;
+  }catch(e){ storageOK = false; return base; }
+}
+let S;
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; }
+  catch(e){ if(storageOK){ storageOK = false; toast('瀏覽器目前無法儲存紀錄（可能是無痕模式或空間已滿），關閉頁面後本次紀錄不會保留。', 7000); } }
+}
+
+/* =========================================================
+   練習時間（只計算畫面開著、且 90 秒內有操作或正在播放的時間）
+   ========================================================= */
+const Clock = {target:null, lastTick:Date.now(), lastInput:Date.now(), ticks:0};
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e, ()=>{ Clock.lastInput = Date.now(); }, {passive:true}));
+setInterval(()=>{
+  const now = Date.now(), dt = Math.min(5, (now-Clock.lastTick)/1000);
+  Clock.lastTick = now;
+  if(document.hidden || !Clock.target) return;
+  if(now - Clock.lastInput > 90000) return;
+  S.stats.seconds += dt;
+  Clock.target.sec = (Clock.target.sec||0) + dt;
+  if(++Clock.ticks % 10 === 0) save();
+}, 1000);
+addEventListener('pagehide', ()=>save());
+
+/* =========================================================
+   語音朗讀（Web Speech API）
+   ========================================================= */
+const Speech = (()=>{
+  const ok = typeof window.speechSynthesis!=='undefined' && typeof window.SpeechSynthesisUtterance!=='undefined';
+  let voice = null, token = 0;
+  const live = [];
+  function pickVoice(){
+    if(!ok) return;
+    const vs = speechSynthesis.getVoices() || [];
+    const en = vs.filter(v=>/^en([-_]|$)/i.test(v.lang));
+    for(const p of ['en-GB','en-AU','en-IE','en-US']){
+      const v = en.find(v=>v.lang.replace('_','-').toLowerCase()===p.toLowerCase());
+      if(v){ voice = v; return; }
+    }
+    voice = en[0] || null;
+  }
+  if(ok){
+    pickVoice();
+    if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', pickVoice);
+    else speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function stop(){ token++; if(ok){ try{ speechSynthesis.cancel(); }catch(e){} } live.length = 0; }
+  function play(list, {start=0, rate=1, onSentence, onEnd}={}){
+    if(!ok){ toast('這個瀏覽器不支援語音朗讀。建議改用最新版 Chrome、Safari 或 Edge；你仍然可以閱讀文字並作答。', 7000); return false; }
+    const wasBusy = speechSynthesis.speaking || speechSynthesis.pending;
+    stop();
+    const my = token;
+    const step = i => {
+      if(my!==token) return;
+      if(i>=list.length){ onEnd && onEnd(true); return; }
+      Clock.lastInput = Date.now();
+      onSentence && onSentence(i);
+      const u = new SpeechSynthesisUtterance(list[i]);
+      if(voice){ u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-GB';
+      u.rate = rate;
+      let finished = false;
+      u.onend = ()=>{ if(finished || my!==token) return; finished = true; step(i+1); };
+      u.onerror = e => {
+        if(finished || my!==token) return;
+        if(e.error==='interrupted' || e.error==='canceled') return;
+        finished = true; onEnd && onEnd(false, e.error);
+        toast(e.error==='not-allowed' ? '瀏覽器暫時擋下了語音，請再按一次播放。' : '語音播放發生問題，請再試一次，或改用其他瀏覽器。');
+      };
+      live.push(u);
+      try{ speechSynthesis.resume(); }catch(e){}
+      speechSynthesis.speak(u);
+    };
+    if(wasBusy) setTimeout(()=>step(start), 80); else step(start);
+    return true;
+  }
+  return {ok, play, stop};
+})();
+const say = text => Speech.play([text], {rate:S.rate});
+
+/* =========================================================
+   錄音（MediaRecorder）
+   ========================================================= */
+const Rec = {
+  state:'idle', mr:null, stream:null, chunks:[], url:null, t0:0, timer:null, ui:null, maxSec:120, audio:null,
+  support(){
+    if(!window.isSecureContext) return 'insecure';
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'nogum';
+    if(typeof window.MediaRecorder==='undefined') return 'nomr';
+    return 'ok';
+  },
+  message(kind){
+    const M = {
+      insecure:['目前的網址無法錄音','錄音需要以 https:// 或 http://localhost 開啟網頁。若是直接點開 index.html 檔案，請改用 GitHub Pages 網址。組句與跟讀仍可正常使用。'],
+      nogum:['這個瀏覽器不支援麥克風','請改用最新版 Chrome、Safari 或 Edge。組句與跟讀仍可正常使用。'],
+      nomr:['這個瀏覽器不支援錄音','此瀏覽器沒有錄音功能（MediaRecorder）。請改用最新版 Chrome、Safari 或 Edge。組句與跟讀仍可正常使用。'],
+      denied:['麥克風權限被拒絕','iPhone／iPad：到「設定 → Safari → 麥克風」改為「詢問」或「允許」，或點網址列的「大小」→ 網站設定 → 麥克風。Android／電腦 Chrome：點網址列左側的圖示 → 權限 → 麥克風 → 允許，再重新整理頁面。組句與跟讀仍可正常使用。'],
+      notfound:['找不到麥克風','請確認裝置有麥克風，或耳機麥克風已連接，再按一次開始錄音。'],
+      busy:['麥克風正被其他程式使用','請關閉正在使用麥克風的 App（例如視訊會議），再按一次開始錄音。'],
+      error:['錄音無法開始','請重新整理頁面後再試一次。若仍失敗，請改用其他瀏覽器。']
+    };
+    return M[kind] || M.error;
+  },
+  bind(container){
+    const box = h('div',{class:'rbtns'});
+    const time = h('span',{class:'time',text:''});
+    const status = h('p',{class:'status',text:'說完按停止，就能播放自己的回答。'});
+    const note = h('div',{class:'notice',hidden:true});
+    const audio = h('audio',{preload:'auto',hidden:true});
+    audio.addEventListener('ended', ()=>this.render());
+    audio.addEventListener('pause', ()=>this.render());
+    audio.addEventListener('play', ()=>this.render());
+    container.append(h('div',{class:'rh'}, h('b',{},'錄下你的回答'), time), box, status, note, audio);
+    this.ui = {box,time,status,note,audio};
+    if(this.url) audio.src = this.url;
+    const s = this.support();
+    if(s!=='ok') this.showNote(s);
+    this.render();
+  },
+  showNote(kind){
+    if(!this.ui) return;
+    const [t,d] = this.message(kind);
+    this.ui.note.innerHTML = '<b>'+esc(t)+'</b>'+esc(d);
+    this.ui.note.hidden = false;
+  },
+  fmt(sec){ return Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0'); },
+  render(){
+    if(!this.ui || !this.ui.box.isConnected) return;
+    const {box,status,audio} = this.ui;
+    box.innerHTML = '';
+    if(this.state==='recording' || this.state==='stopping'){
+      box.append(h('button',{type:'button',class:'btn danger wide rec-btn',disabled:this.state==='stopping',onclick:()=>this.stop()}, h('span',{class:'live'}), '停止錄音'));
+      status.textContent = '錄音中…說完按「停止錄音」（最長 2 分鐘）。';
+    } else if(this.state==='requesting'){
+      box.append(h('button',{type:'button',class:'btn warm wide rec-btn',disabled:true,html:ICON.mic+'<span>等待麥克風權限…</span>'}));
+      status.textContent = '請在瀏覽器跳出的視窗中選擇「允許」。';
+    } else if(this.url){
+      const playing = !audio.paused && !audio.ended;
+      box.append(
+        h('button',{type:'button',class:'btn grow play-mine',onclick:()=>this.togglePlay(),html:(playing?ICON.pause:ICON.play)+'<span>'+(playing?'暫停播放':'播放我的錄音')+'</span>'}),
+        h('button',{type:'button',class:'btn secondary rec-btn',onclick:()=>this.start(),html:ICON.mic+'<span>重錄</span>'}));
+      status.textContent = '和示範比一比：哪一句說得更順了？';
+    } else {
+      box.append(h('button',{type:'button',class:'btn warm wide rec-btn',onclick:()=>this.start(),html:ICON.mic+'<span>開始錄音</span>'}));
+      status.textContent = '說完按停止，就能播放自己的回答。';
+    }
+  },
+  togglePlay(){
+    const a = this.ui && this.ui.audio; if(!a || !this.url) return;
+    if(!a.paused && !a.ended){ a.pause(); return; }
+    Speech.stop(); stopScript();
+    a.currentTime = 0;
+    const p = a.play(); if(p && p.catch) p.catch(()=>toast('無法播放錄音，請再試一次。'));
+  },
+  async start(){
+    if(this.state!=='idle') return;
+    const s = this.support();
+    if(s!=='ok'){ this.showNote(s); return; }
+    Speech.stop(); stopScript();
+    if(this.ui && this.ui.audio && !this.ui.audio.paused) this.ui.audio.pause();
+    this.state = 'requesting'; this.render();
+    let stream;
+    try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+    catch(err){
+      this.state = 'idle';
+      const n = err && err.name;
+      const kind = (n==='NotAllowedError'||n==='SecurityError'||n==='PermissionDeniedError') ? 'denied'
+                 : (n==='NotFoundError'||n==='DevicesNotFoundError'||n==='OverconstrainedError') ? 'notfound'
+                 : (n==='NotReadableError'||n==='TrackStartError') ? 'busy' : 'error';
+      this.render(); this.showNote(kind);
+      return;
+    }
+    if(this.state!=='requesting'){ stream.getTracks().forEach(t=>t.stop()); return; }
+    this.stream = stream; this.chunks = [];
+    const types = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
+    const type = (MediaRecorder.isTypeSupported ? types.find(t=>MediaRecorder.isTypeSupported(t)) : '') || '';
+    try{ this.mr = type ? new MediaRecorder(stream,{mimeType:type}) : new MediaRecorder(stream); }
+    catch(e){ this.cleanupStream(); this.state='idle'; this.render(); this.showNote('nomr'); return; }
+    this.mr.ondataavailable = e => { if(e.data && e.data.size) this.chunks.push(e.data); };
+    this.mr.onstop = () => {
+      const discard = this.discardNext; this.discardNext = false;
+      this.cleanupStream(); clearInterval(this.timer);
+      this.state = 'idle';
+      if(!discard && this.chunks.length){
+        if(this.url) URL.revokeObjectURL(this.url);
+        this.url = URL.createObjectURL(new Blob(this.chunks, {type: this.mr.mimeType || type || 'audio/webm'}));
+        if(this.ui) this.ui.audio.src = this.url;
+        if(S.draft.speak){ S.draft.speak.recs = (S.draft.speak.recs||0) + 1; save(); }
+      } else if(!discard && this.ui){ toast('沒有錄到聲音，請再試一次。'); }
+      if(this.ui) this.ui.time.textContent = '';
+      this.render();
+    };
+    this.mr.start();
+    this.state = 'recording'; this.t0 = Date.now();
+    if(this.ui){ this.ui.note.hidden = true; this.ui.time.textContent = '0:00'; }
+    this.timer = setInterval(()=>{
+      const sec = (Date.now()-this.t0)/1000;
+      Clock.lastInput = Date.now();
+      if(this.ui && this.ui.time.isConnected) this.ui.time.textContent = this.fmt(sec);
+      if(sec >= this.maxSec) this.stop();
+    }, 250);
+    this.render();
+  },
+  stop(){
+    if(this.state!=='recording' || !this.mr) return;
+    this.state = 'stopping'; this.render();
+    try{ this.mr.stop(); }catch(e){ this.cleanupStream(); this.state='idle'; this.render(); }
+  },
+  cleanupStream(){ if(this.stream){ this.stream.getTracks().forEach(t=>t.stop()); this.stream = null; } },
+  cancel(){
+    if(this.state==='recording' && this.mr){ this.discardNext = true; try{ this.mr.stop(); }catch(e){} }
+    else if(this.state==='requesting'){ this.state = 'idle'; }
+    clearInterval(this.timer);
+    if(this.ui && this.ui.audio){ try{ this.ui.audio.pause(); }catch(e){} }
+    this.ui = null;
+  },
+  clearClip(){ if(this.url){ URL.revokeObjectURL(this.url); this.url = null; } }
+};
+
+/* =========================================================
+   路由
+   ========================================================= */
+const RENDER = {};
+function parseHash(){
+  const [r, p] = location.hash.replace(/^#/,'').split('/');
+  return {r: RENDER[r] ? r : 'home', p: p || null};
+}
+function route(){
+  const {r,p} = parseHash();
+  Speech.stop(); Rec.cancel(); Clock.target = null;
+  if(L.state==='playing') L.state='paused';
+  P.playing = false; P.cur = -1;
+  save();
+  $$('.view').forEach(v=>v.hidden = v.id !== 'view-'+r);
+  $$('.tabbar a').forEach(a=>{ const on = a.dataset.route===r; a.classList.toggle('active',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const view = $('#view-'+r);
+  view.style.animation = 'none'; void view.offsetWidth; view.style.animation = '';
+  RENDER[r](p);
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden){ Speech.stop(); if(L.state==='playing'){ L.state='paused'; updatePlayer(); } stopScript(); save(); }
+});
+
+/* =========================================================
+   共用：統計與推薦（只使用使用者真實的紀錄）
+   ========================================================= */
+const wordsPracticed = () => WORDS.filter(w=>S.words[w.id] && S.words[w.id].n>0).length;
+const isMastered = id => S.words[id] && S.words[id].c>0 && !(id in S.review);
+const passagesDone = () => PASSAGES.filter(p=>S.passages[p.id]).length;
+const tasksDone = () => TASKS.filter(t=>S.speaking[t.id] && S.speaking[t.id].max>=4).length;
+function nextTopic(){
+  const order = S.topic!=='all' ? [S.topic].concat(TOPICS.map(t=>t.id).filter(x=>x!==S.topic)) : TOPICS.map(t=>t.id);
+  return order.find(t=>WORDS.some(w=>w.t===t && !isMastered(w.id))) || order[0];
+}
+function recommend(){
+  const dl = S.draft.listen, ds = S.draft.speak, R = S.round;
+  if(dl && !dl.graded && Object.keys(dl.answers).length){
+    const p = PBY[dl.pid];
+    return {label:'繼續上次的聽讀', title:p.zh, en:p.title, meta:'已作答 '+Object.keys(dl.answers).length+' / '+p.q.length+' 題', cta:'繼續', go:()=>{ location.hash='#listen/'+p.id; }};
+  }
+  if(R && !R.done && R.res.length>0){
+    return {label:'繼續上次的單字', title:'還剩 '+(R.ids.length-R.res.length)+' 個字就完成這一組', meta:'已完成 '+R.res.length+' / '+R.ids.length, cta:'繼續', go:()=>{ V.mode=R.mode; location.hash='#vocab'; }};
+  }
+  if(ds && !ds.done && (ds.step>1 || ds.b>0) && !(S.speaking[ds.tid] && S.speaking[ds.tid].max>=4)){
+    const t = TBY[ds.tid];
+    return {label:'繼續上次的口說', title:t.zh+'（'+t.part+'）', en:t.q, meta:'進行到「'+STEP_NAMES[ds.step-1]+'」', cta:'繼續', go:()=>{ location.hash='#speak/'+t.id; }};
+  }
+  const rv = Object.keys(S.review).length;
+  if(rv >= 3) return {label:'今日推薦', title:'複習 '+rv+' 個還不熟的字', meta:'約 2 分鐘・連續答對兩次就會移出清單', cta:'開始複習', go:()=>{ V.mode='review'; startRound('review'); location.hash='#vocab'; }};
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/864e5);
+  const kinds = ['vocab','listen','speak'];
+  for(let k=0;k<3;k++){
+    const kind = kinds[(day+k)%3];
+    if(kind==='vocab'){
+      const t = TOPIC_BY[nextTopic()];
+      if(WORDS.some(w=>w.t===t.id && !isMastered(w.id)))
+        return {label:'今日推薦', title:'6 個「'+t.name+'」主題單字', en:t.en, meta:'約 3 分鐘・先猜，再揭曉', cta:'開始', go:()=>{ V.mode='learn'; startRound('learn', t.id); location.hash='#vocab'; }};
+    }
+    if(kind==='listen'){
+      const p = PASSAGES.find(p=>!S.passages[p.id]);
+      if(p) return {label:'今日推薦', title:p.zh, en:p.title, meta:'約 5 分鐘・'+LEVELS[p.lv]+'・先聽，再讀', cta:'開始', go:()=>{ location.hash='#listen/'+p.id; }};
+    }
+    if(kind==='speak'){
+      const t = TASKS.find(t=>!(S.speaking[t.id] && S.speaking[t.id].max>=4));
+      if(t) return {label:'今日推薦', title:t.zh+'（'+t.part+'）', en:t.q, meta:'約 6 分鐘・從組句走到獨立口說', cta:'開始', go:()=>{ location.hash='#speak/'+t.id; }};
+    }
+  }
+  return {label:'今日推薦', title:'挑一個主題，再熟悉一次', meta:'所有教材都練過了，複習會讓它們更牢固', cta:'開始', go:()=>{ V.mode='learn'; startRound('learn'); location.hash='#vocab'; }};
+}
+
+/* =========================================================
+   今天（首頁）
+   ========================================================= */
+const ART = '<svg class="art" viewBox="0 0 160 72" fill="none" stroke-linecap="round" aria-hidden="true">'
+  + '<circle cx="118" cy="40" r="15" stroke="#A27B5C" stroke-width="1.2"/>'
+  + '<path class="hill" d="M0 46 C40 38 70 40 100 44 S140 50 160 44 V72 H0 Z" stroke="none"/>'
+  + '<path d="M0 46 C40 38 70 40 100 44 S140 50 160 44" stroke="#9DB09A" stroke-width="1.2"/>'
+  + '<path d="M10 72 C40 62 70 56 96 52 S118 47 118 47" stroke="#2F4A3E" stroke-width="1.1" stroke-dasharray="1.5 5" opacity=".7"/>'
+  + '<path d="M132 16 q3 -3 6 0 q3 -3 6 0" stroke="#2F4A3E" stroke-width="1" opacity=".6"/>'
+  + '<path d="M146 24 q2 -2 4 0 q2 -2 4 0" stroke="#2F4A3E" stroke-width="1" opacity=".45"/></svg>';
+RENDER.home = function(){
+  const v = $('#view-home'); v.innerHTML = '';
+  const now = new Date();
+  const hr = now.getHours();
+  const greet = hr<11 ? '早安' : hr<18 ? '午安' : '晚安';
+  const wd = '日一二三四五六'[now.getDay()];
+  const rec = recommend();
+  const wp = wordsPracticed(), pd = passagesDone(), td = tasksDone();
+  const mins = Math.floor(S.stats.seconds/60);
+  const anyData = wp || pd || td || S.stats.seconds >= 30;
+
+  const today = h('div',{class:'panel today rise'},
+    h('div',{html:ART}),
+    h('div',{class:'label'}, rec.label),
+    h('div',{class:'t-title'}, rec.title),
+    rec.en ? h('div',{class:'t-en',lang:'en'}, rec.en) : '',
+    h('div',{class:'t-meta'}, rec.meta),
+    h('button',{type:'button',class:'btn wide',id:'today-go',onclick:rec.go,html:'<span>'+esc(rec.cta)+'</span>'+ICON.arrow}));
+
+  const mod = (href, icon, name, desc, meta) => h('a',{class:'mod',href},
+    h('span',{class:'mi',html:ICON[icon]}), h('span',{class:'mt'}, h('b',{},name), h('span',{},desc)), h('span',{class:'mm'}, meta), h('span',{class:'chev',html:ICON.chev}));
+
+  v.append(
+    h('div',{class:'home-top'},
+      h('div',{class:'greet'}, greet+'・'+(now.getMonth()+1)+' 月 '+now.getDate()+' 日 週'+wd),
+      h('p',{class:'tagline',lang:'en'},'A little closer to your future.'),
+      h('p',{class:'tagline-zh'},'每天一點英文，離嚮往的未來更近一點。')),
+    today,
+    h('nav',{class:'modules','aria-label':'學習模組'},
+      mod('#vocab','words','單字','先猜再揭曉・搭配詞與近義詞', wp+' / '+WORDS.length),
+      mod('#listen','listen','聽讀','同一篇短文：先聽、作答、再對照', pd+' / '+PASSAGES.length),
+      mod('#speak','speak','口說','從組句一步步走到獨立回答', td+' / '+TASKS.length)),
+    h('div',{class:'sec-title'}, h('span',{class:'h2'},'我的累積'), h('span',{class:'tiny'},'只記錄在這台裝置')),
+    anyData
+      ? h('div',{class:'stats'},
+          h('div',{class:'stat'}, h('b',{}, String(wp)), h('span',{},'練習過的字')),
+          h('div',{class:'stat'}, h('b',{}, String(pd)), h('span',{},'聽讀完成')),
+          h('div',{class:'stat'}, h('b',{}, String(td)), h('span',{},'口說完成')),
+          h('div',{class:'stat'}, h('b',{}, String(mins)), h('span',{},'練習分鐘')))
+      : h('p',{class:'empty-note'},'完成第一次練習後，這裡會記下你累積的字數、篇數與練習時間。'),
+    h('div',{class:'sec-title'}, h('span',{class:'h2'},'主題地圖'), h('span',{class:'tiny'},'答對且不在待複習＝已掌握')),
+    h('div',{class:'topic-list'}, TOPICS.map(t=>{
+      const ids = WORDS.filter(w=>w.t===t.id).map(w=>w.id);
+      const m = ids.filter(isMastered).length;
+      return h('button',{type:'button',class:'topic-row',onclick:()=>{ V.mode='learn'; startRound('learn', t.id); location.hash='#vocab'; }},
+        h('div',{class:'tr-top'}, h('b',{style:'font-weight:500'}, t.name), h('span',{}, m+' / '+ids.length)),
+        h('div',{class:'bar'}, h('i',{style:'width:'+Math.round(m/ids.length*100)+'%'})));
+    })),
+    h('div',{class:'foot'}, h('a',{href:'#sources'},'教材與資料來源'), h('span',{}, storageOK ? '學習紀錄只存在這台裝置的瀏覽器' : '⚠ 目前無法儲存學習紀錄'))
+  );
+};
+
+/* =========================================================
+   US1 單字
+   ========================================================= */
+const V = {mode:'learn', answered:false, choice:null, opts:[], optsFor:null, msg:''};
+function makeOptions(w){
+  const same = shuffle(WORDS.filter(x=>x.t===w.t && x.id!==w.id));
+  const rest = shuffle(WORDS.filter(x=>x.t!==w.t));
+  const out = [w.zh];
+  for(const x of same.concat(rest)){ if(out.length>=4) break; if(!out.includes(x.zh)) out.push(x.zh); }
+  return shuffle(out);
+}
+// 建立一組練習（6 個字）；回傳 false 代表該模式沒有可練習的字
+function startRound(mode, topic){
+  let ids = [];
+  if(mode==='learn'){
+    topic = topic || S.topic || 'all';
+    if(topic!=='all' && !TOPIC_BY[topic]) topic = 'all';
+    S.topic = topic;
+    const pool = WORDS.filter(w=>topic==='all' || w.t===topic).map(w=>w.id);
+    const fresh = pool.filter(id=>!(S.words[id] && S.words[id].c>0));
+    ids = fresh.slice(0,6);
+    if(ids.length<6){
+      const others = pool.filter(id=>!ids.includes(id)).sort((a,b)=>((S.words[a]||{}).c||0)-((S.words[b]||{}).c||0));
+      ids = ids.concat(others.slice(0,6-ids.length));
+    }
+  } else if(mode==='review'){
+    ids = shuffle(Object.keys(S.review).filter(id=>WBY[id])).slice(0,6);
+  } else {
+    ids = shuffle(S.fav.filter(id=>WBY[id])).slice(0,6);
+  }
+  V.answered = false; V.choice = null; V.optsFor = null; V.msg = '';
+  if(!ids.length){ S.round = null; save(); return false; }
+  S.round = {mode, topic: mode==='learn' ? topic : 'all', ids, i:0, res:[], added:0, sec:0, done:false};
+  save();
+  return true;
+}
+function answerWord(choice){
+  const R = S.round;
+  if(V.answered || !R || R.done) return;
+  const id = R.ids[R.i], w = WBY[id];
+  V.answered = true; V.choice = choice;
+  const right = choice===w.zh;
+  const r = S.words[id] || (S.words[id] = {n:0,c:0});
+  r.n++; if(right) r.c++;
+  if(R.mode==='review'){
+    if(right){
+      const s = (S.review[id]||0) + 1;
+      if(s>=2){ delete S.review[id]; V.msg = '連續答對 2 次，已從待複習移除。'; }
+      else { S.review[id] = s; V.msg = '連續答對 1 / 2 次，再答對一次就會從待複習移除。'; }
+    } else { S.review[id] = 0; V.msg = '連續答對次數歸零，這個字會繼續留在待複習。'; }
+    // 還在待複習的字，於本組最後再出現一次（每組最多 12 題）
+    if(id in S.review && R.ids.length<12 && !R.ids.slice(R.i+1).includes(id)) R.ids.push(id);
+  } else if(!right){
+    const was = id in S.review;
+    S.review[id] = 0;
+    if(!was) R.added++;
+    V.msg = was ? '這個字已在待複習中，連續答對次數歸零。' : '已加入待複習，之後可以集中複習。';
+  } else if(id in S.review){
+    V.msg = '這個字還在待複習中：到「待複習」連續答對 2 次即可移除。';
+  }
+  R.res.push({id, right});
+  save();
+  renderVocab();
+}
+function nextWord(){
+  const R = S.round; if(!R) return;
+  Speech.stop();
+  R.i = R.res.length;
+  V.answered = false; V.choice = null; V.optsFor = null; V.msg = '';
+  if(R.i >= R.ids.length) R.done = true;
+  save();
+  renderVocab();
+  window.scrollTo({top:0,behavior:smooth()});
+}
+function toggleFav(id){
+  const i = S.fav.indexOf(id);
+  if(i>=0){ S.fav.splice(i,1); toast('已取消收藏 '+id); } else { S.fav.push(id); toast('已收藏 '+id); }
+  save();
+  const b = $('#fav-btn');
+  if(b){ const on = S.fav.includes(id); b.classList.toggle('on',on); b.innerHTML = on?ICON.starOn:ICON.star; b.setAttribute('aria-label', on?'取消收藏':'收藏這個字'); }
+  const tc = $('#view-vocab .tabs button[data-m="fav"] .count'); if(tc) tc.textContent = S.fav.length;
+}
+function highlightWord(sentence, word){
+  const stem = word.replace(/e$/,'');
+  const re = new RegExp('\\b('+stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*)','i');
+  return esc(sentence).replace(re, '<mark>$1</mark>');
+}
+RENDER.vocab = function(){
+  if(S.round && !S.round.done){ V.mode = S.round.mode; }
+  renderVocab();
+};
+function renderVocab(){
+  const v = $('#view-vocab'); v.innerHTML = '';
+  let R = S.round;
+  if(!R || R.mode!==V.mode){ startRound(V.mode, V.mode==='learn' ? S.topic : null); R = S.round; }
+  // 若上次已作答但尚未按下一個，回來時直接前進
+  if(R && !R.done && R.res.length > R.i && !V.answered){ R.i = R.res.length; if(R.i>=R.ids.length) R.done = true; }
+  Clock.target = R && !R.done ? R : null;
+
+  const rv = Object.keys(S.review).length;
+  const setMode = m => { if(V.mode===m && S.round && !S.round.done) return; Speech.stop(); V.mode = m; startRound(m, m==='learn'?S.topic:null); renderVocab(); };
+  v.append(h('div',{class:'phead'},
+    h('div',{class:'label'},'Vocabulary'),
+    h('h1',{class:'h1'},'單字'),
+    h('div',{class:'tabs',role:'tablist',style:'margin-top:12px'},
+      h('button',{type:'button',role:'tab','data-m':'learn',class:V.mode==='learn'?'on':'',onclick:()=>setMode('learn')},'學習'),
+      h('button',{type:'button',role:'tab','data-m':'review',class:V.mode==='review'?'on':'',onclick:()=>setMode('review')},'待複習', h('span',{class:'count'}, String(rv))),
+      h('button',{type:'button',role:'tab','data-m':'fav',class:V.mode==='fav'?'on':'',onclick:()=>setMode('fav')},'收藏', h('span',{class:'count'}, String(S.fav.length))))));
+
+  if(!R){
+    const msg = V.mode==='review'
+      ? ['目前沒有待複習的字','在「學習」答錯的字會自動放進這裡，連續答對兩次就會離開。']
+      : ['還沒有收藏的字','練習時點單字旁的星號，就能把想反覆看的字留在這裡。'];
+    v.append(h('div',{class:'empty rise'}, h('h2',{}, msg[0]), h('p',{}, msg[1]),
+      h('button',{type:'button',class:'btn',onclick:()=>setMode('learn')},'去學新的字')));
+    return;
+  }
+  if(R.done){ renderVocabDone(v, R); return; }
+
+  const id = R.ids[R.i], w = WBY[id];
+  if(V.optsFor!==id){ V.opts = makeOptions(w); V.optsFor = id; }
+  const fav = S.fav.includes(id);
+
+  // 進度列 + 主題
+  const prog = h('div',{class:'progress-line'},
+    h('div',{class:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':R.ids.length,'aria-valuenow':R.res.length,'aria-label':'這一組的進度'},
+      h('i',{style:'width:'+Math.round(R.res.length/R.ids.length*100)+'%'})),
+    h('span',{class:'pc'}, Math.min(R.i+1,R.ids.length)+' / '+R.ids.length));
+  if(R.mode==='learn'){
+    const sel = h('select',{'aria-label':'選擇主題',onchange:e=>{ Speech.stop(); startRound('learn', e.target.value); renderVocab(); }},
+      h('option',{value:'all'},'全部主題'),
+      TOPICS.map(t=>h('option',{value:t.id}, t.name+'　'+WORDS.filter(x=>x.t===t.id).filter(x=>isMastered(x.id)).length+'/6')));
+    sel.value = R.topic;
+    prog.append(h('label',{class:'topic-select'}, sel, h('span',{html:ICON.down})));
+  }
+  v.append(prog);
+
+  const card = h('div',{class:'wcard'},
+    h('div',{class:'wcard-top'},
+      h('span',{class:'tag lv'+w.lv}, h('span',{class:'dot'}), TOPIC_BY[w.t].name+'・'+LEVELS[w.lv]),
+      h('button',{type:'button',id:'fav-btn',class:'ibtn sm'+(fav?' on':''),'aria-label':fav?'取消收藏':'收藏這個字',title:'收藏',html:fav?ICON.starOn:ICON.star,onclick:()=>toggleFav(id)})),
+    h('div',{class:'word-line'},
+      h('div',{class:'word',lang:'en'}, w.w),
+      ibtn('speaker','播放 '+w.w+' 的發音', ()=>say(w.w))),
+    h('div',{class:'phon'}, V.answered ? [h('span',{},w.pos+'　'), h('span',{class:'ipa'}, w.ipa)] : ''),
+    h('p',{class:'ask'}, V.answered ? '你的選擇' : '這個字是什麼意思？先猜猜看。'),
+    h('div',{class:'opts'}, V.opts.map((o,i)=>{
+      let cls = 'opt';
+      if(V.answered){ if(o===w.zh) cls+=' right'; else if(o===V.choice) cls+=' wrong'; }
+      return h('button',{type:'button',class:cls,disabled:V.answered,onclick:()=>answerWord(o)}, h('span',{class:'k'},'ABCD'[i]), h('span',{}, o));
+    }))
+  );
+  v.append(card);
+
+  if(V.answered){
+    const right = V.choice===w.zh;
+    card.append(h('div',{class:'verdict '+(right?'ok':'no')},
+      h('span',{html:right?ICON.check:ICON.cross}),
+      h('div',{}, h('b',{}, right ? '答對了' : '正確意思是「'+w.zh+'」'), V.msg ? h('span',{}, V.msg) : '')));
+    const isConf = w.syn.diff.startsWith('易混淆');
+    card.append(h('div',{class:'reveal'},
+      h('div',{class:'meaning'}, w.zh),
+      h('div',{class:'blk'}, h('div',{class:'blk-t'},'例句'),
+        h('div',{class:'exl'}, ibtn('play','播放例句',()=>say(w.ex),'ibtn sm'),
+          h('div',{}, h('p',{class:'e',lang:'en',html:highlightWord(w.ex,w.w)}), h('p',{class:'z'}, w.exZh)))),
+      h('div',{class:'blk'}, h('div',{class:'blk-t'},'常見搭配'),
+        h('div',{class:'chips'}, w.col.map(c=>h('button',{type:'button',class:'chip',lang:'en',onclick:()=>say(c),'aria-label':'播放 '+c}, h('span',{html:ICON.speaker}), c)))),
+      h('div',{class:'blk'}, h('div',{class:'blk-t'}, isConf?'易混淆詞':'近義詞比較'),
+        h('div',{class:'cmp'},
+          h('div',{class:'vs',lang:'en'}, w.w, h('i',{},'vs'), w.syn.w, ibtn('speaker','播放 '+w.syn.w+' 的發音',()=>say(w.syn.w),'ibtn sm')),
+          h('p',{class:'diff'}, w.syn.diff.replace(/^易混淆：/,'')),
+          h('div',{class:'exl'}, ibtn('play','播放 '+w.w+' 的例句',()=>say(w.ex),'ibtn sm'),
+            h('div',{}, h('p',{class:'e',lang:'en'}, h('b',{}, w.w+'　'), w.ex), h('p',{class:'z'}, w.exZh))),
+          h('div',{class:'exl'}, ibtn('play','播放 '+w.syn.w+' 的例句',()=>say(w.syn.ex),'ibtn sm'),
+            h('div',{}, h('p',{class:'e',lang:'en'}, h('b',{}, w.syn.w+'　'), w.syn.ex), h('p',{class:'z'}, w.syn.exZh))))))
+    );
+    const last = R.res.length >= R.ids.length;
+    v.append(h('div',{class:'actionbar'}, h('div',{class:'row'},
+      h('button',{type:'button',class:'btn wide',id:'next-word',onclick:nextWord,html:'<span>'+(last?'看看這一組的成果':'下一個字')+'</span>'+ICON.arrow}))));
+  }
+}
+function renderVocabDone(v, R){
+  Clock.target = null;
+  const total = R.res.length, right = R.res.filter(x=>x.right).length;
+  const uniq = [...new Set(R.res.map(x=>x.id))];
+  const rv = Object.keys(S.review).length;
+  const msg = R.mode==='review'
+    ? (rv ? '還有 '+rv+' 個字在待複習裡，下次再見。' : '待複習清空了，這些字已經是你的了。')
+    : right===total ? '全部答對。今天又往前一點了。' : '不熟的字已經放進待複習，下次再見它們。';
+  v.append(h('div',{class:'rise'},
+    h('div',{class:'result-hero'}, h('div',{class:'label'},'This set is done'), h('h2',{},'這一組完成了'), h('p',{}, msg)),
+    h('div',{class:'result-nums'},
+      h('div',{}, h('b',{}, String(uniq.length)), h('span',{},'練習的字')),
+      h('div',{}, h('b',{}, right+' / '+total), h('span',{},'答對')),
+      h('div',{}, h('b',{}, fmtShort(R.sec)), h('span',{},'用時'))),
+    R.added ? h('p',{class:'small muted'}, R.added+' 個新字加入了待複習。') : '',
+    h('ul',{class:'done-list'}, uniq.map(id=>{
+      const ok = R.res.filter(x=>x.id===id).every(x=>x.right);
+      return h('li',{class:ok?'ok':'no'}, h('span',{html:ok?ICON.check:ICON.cross}), h('span',{class:'w',lang:'en'}, id), h('span',{class:'z'}, WBY[id].zh),
+        ibtn('speaker','播放 '+id, ()=>say(id), 'ibtn sm'));
+    })),
+    h('div',{class:'actionbar'},
+      h('div',{class:'row'},
+        R.mode==='review' && rv
+          ? h('button',{type:'button',class:'btn grow',onclick:()=>{ startRound('review'); renderVocab(); window.scrollTo(0,0); },html:'<span>繼續複習（'+rv+'）</span>'})
+          : h('button',{type:'button',class:'btn grow',onclick:()=>{ V.mode='learn'; startRound('learn', R.mode==='learn'?R.topic:S.topic); renderVocab(); window.scrollTo(0,0); },html:'<span>再學 6 個字</span>'+ICON.arrow}),
+        h('a',{class:'btn secondary',href:'#listen'},'去聽一篇')))
+  ));
+}
+
+/* =========================================================
+   US2 聽讀
+   ========================================================= */
+const L = {pid:null, cur:0, state:'idle', warnReveal:false, warnGrade:false, gradedAt:0};
+const D = () => S.draft.listen;
+RENDER.listen = function(pid){
+  if(pid && PBY[pid]){
+    if(!D() || D().pid!==pid){ S.draft.listen = {pid, answers:{}, mode:'listen', graded:false, sec:0}; save(); }
+    L.pid = pid; L.cur = 0; L.state = 'idle'; L.warnReveal = false; L.warnGrade = false;
+    renderListenDetail();
+  } else renderListenList();
+};
+function renderListenList(){
+  const v = $('#view-listen'); v.innerHTML = '';
+  const d = D();
+  v.append(
+    h('div',{class:'phead'}, h('div',{class:'label'},'Listening & Reading'), h('h1',{class:'h1'},'聽讀'),
+      h('p',{class:'sub'},'同一篇短文：先只用聽的作答，再打開原文，跟著逐句高亮對照。')),
+    d && !d.graded && Object.keys(d.answers).length
+      ? h('a',{class:'resume',href:'#listen/'+d.pid}, h('div',{}, h('b',{},'繼續上次：'+PBY[d.pid].zh), h('span',{},'已作答 '+Object.keys(d.answers).length+' / '+PBY[d.pid].q.length+' 題')), h('span',{html:ICON.chev}))
+      : '',
+    h('div',{class:'rows'}, PASSAGES.map((p,i)=>{
+      const r = S.passages[p.id];
+      return h('a',{class:'lrow',href:'#listen/'+p.id},
+        h('span',{class:'ln'}, String(i+1).padStart(2,'0')),
+        h('span',{class:'lt'}, h('b',{lang:'en'}, p.title), h('span',{}, p.zh+'・'+LEVELS[p.lv]+'・'+p.q.length+' 題')),
+        h('span',{class:'ls'+(r?' ok':'')}, r ? '最佳 '+r.best+'/'+p.q.length : '未練習'));
+    })));
+}
+function lPlayToggle(){
+  const p = PBY[L.pid];
+  if(L.state==='playing'){ Speech.stop(); L.state='paused'; updatePlayer(); return; }
+  const ok = Speech.play(p.s, {start:L.cur, rate:S.rate,
+    onSentence:i=>{ L.cur=i; updatePlayer(); },
+    onEnd:fin=>{ if(fin){ L.cur=0; L.state='idle'; } else L.state='paused'; updatePlayer(); }});
+  if(ok){ L.state='playing'; updatePlayer(); }
+}
+function lRestart(){ Speech.stop(); L.cur=0; L.state='idle'; lPlayToggle(); }
+function lPlayOne(i){
+  const p = PBY[L.pid];
+  L.cur = i;
+  const ok = Speech.play([p.s[i]], {rate:S.rate,
+    onSentence:()=>{ L.cur=i; updatePlayer(); },
+    onEnd:()=>{ L.state='paused'; updatePlayer(); }});
+  if(ok){ L.state='playing'; updatePlayer(); }
+}
+function lSetRate(r){
+  S.rate = r; save();
+  $$('#view-listen .seg button').forEach(b=>b.classList.toggle('on', +b.dataset.rate===r));
+  if(L.state==='playing'){ Speech.stop(); L.state='paused'; lPlayToggle(); }
+  updatePlayer();
+}
+function updatePlayer(){
+  const v = $('#view-listen'); const p = PBY[L.pid]; if(!p) return;
+  const btn = $('.play', v); if(!btn) return;
+  const playing = L.state==='playing', active = L.state!=='idle';
+  btn.innerHTML = playing ? ICON.pause : ICON.play;
+  btn.classList.toggle('on', playing);
+  btn.setAttribute('aria-label', playing ? '暫停' : (L.state==='paused' ? '繼續播放' : '播放'));
+  $('.pl-info', v).innerHTML = '<b>'+(active ? '第 '+(L.cur+1)+' / '+p.s.length+' 句' : '共 '+p.s.length+' 句')+'</b><span>'
+    + (playing ? '播放中・'+S.rate+'×' : L.state==='paused' ? '已暫停・按播放從這一句繼續' : '按播放開始・'+S.rate+'×') + '</span>';
+  $$('.track button', v).forEach((d,i)=>{ d.classList.toggle('cur', active && i===L.cur); d.classList.toggle('past', active && i<L.cur); });
+  $$('.passage .s', v).forEach((s,i)=>s.classList.toggle('cur', active && i===L.cur));
+  if(playing){
+    const cur = $('.passage .s.cur', v);
+    if(cur){ const r = cur.getBoundingClientRect(); const top = $('.player',v).getBoundingClientRect().bottom;
+      if(r.top < top+8 || r.bottom > innerHeight-120) cur.scrollIntoView({block:'center',behavior:smooth()}); }
+  }
+}
+const normGap = s => String(s||'').toLowerCase().trim().replace(/[.,!?;:"'\u2019]+$/,'').replace(/\s+/g,' ');
+const isAnswered = (q,i) => { const a = D().answers[i]; return q.type==='gap' ? normGap(a)!=='' : a!=null; };
+const isRight = (q,i) => { const a = D().answers[i]; return q.type==='gap' ? q.a.map(normGap).includes(normGap(a)) : a===q.a; };
+const answeredCount = () => PBY[L.pid].q.filter((q,i)=>isAnswered(q,i)).length;
+function onAnswerChange(){
+  L.warnGrade = false;
+  save();
+  updateGradeBar();
+  updateSteps();
+}
+function updateSteps(){
+  const el = $('#listen-steps'); if(!el) return;
+  const d = D(), n = answeredCount();
+  const cur = d.graded ? 3 : (n>0 || d.mode==='read') ? 2 : 1;
+  el.innerHTML = '';
+  ['先聽','作答','對照原文'].forEach((t,i)=>{
+    if(i) el.append(h('span',{class:'sep'}));
+    el.append(h('span',{class:'st'+(i+1===cur?' on':'')+(i+1<cur?' done':'')}, h('i',{}, String(i+1)), t));
+  });
+}
+function updateGradeBar(){
+  const bar = $('#grade-bar'); if(!bar || D().graded) return;
+  const p = PBY[L.pid], n = answeredCount();
+  bar.innerHTML = '';
+  if(L.warnGrade==='none') bar.append(h('p',{class:'note warn'},'先回答至少一題，再對答案。'));
+  else if(L.warnGrade) bar.append(h('p',{class:'note warn'},'還有 '+(p.q.length-n)+' 題沒作答，未作答會算錯。確定要現在對答案嗎？'));
+  bar.append(h('div',{class:'row'},
+    h('button',{type:'button',class:'btn wide',id:'grade-btn',onclick:gradeListen}, L.warnGrade && L.warnGrade!=='none' ? '仍要對答案' : '對答案（已答 '+n+' / '+p.q.length+'）')));
+}
+function revealText(force){
+  const d = D();
+  if(d.mode==='read') return;
+  if(!d.graded && !force){ L.warnReveal = true; renderVeil(); return; }
+  d.mode = 'read'; L.warnReveal = false; save();
+  renderListenDetail(true);
+}
+function renderVeil(){
+  const host = $('#text-area'); if(!host) return;
+  host.innerHTML = '';
+  host.append(h('div',{class:'veil'},
+    h('div',{class:'lines','aria-hidden':'true'}, h('i',{style:'width:100%'}), h('i',{style:'width:88%'}), h('i',{style:'width:94%'}), h('i',{style:'width:56%'})),
+    h('p',{},'原文先藏起來了。專心聽，先試著回答下面的題目。'),
+    L.warnReveal
+      ? h('div',{class:'warn',role:'alert'}, '建議先只用聽的作答，再看原文對照，聽力練習的效果會比較好。',
+          h('div',{class:'row'},
+            h('button',{type:'button',class:'btn secondary',onclick:()=>{ L.warnReveal=false; renderVeil(); }},'繼續只聽'),
+            h('button',{type:'button',class:'btn',id:'reveal-anyway',onclick:()=>revealText(true)},'仍要顯示原文')))
+      : h('button',{type:'button',class:'tbtn',id:'reveal-btn',style:'margin-top:8px',onclick:()=>revealText(false)},'我想先看原文')));
+}
+function gradeListen(){
+  const d = D(); if(d.graded) return;
+  const p = PBY[L.pid], n = answeredCount();
+  if(n===0){ L.warnGrade = 'none'; updateGradeBar(); return; }
+  if(n < p.q.length && !L.warnGrade){ L.warnGrade = true; updateGradeBar(); return; }
+  d.graded = true; d.mode = 'read'; L.gradedAt = Date.now(); L.warnGrade = false;
+  const score = p.q.filter((q,i)=>isRight(q,i)).length;
+  const prev = S.passages[p.id];
+  S.passages[p.id] = {best: Math.max(prev ? prev.best : 0, score), last: score, total: p.q.length};
+  save();
+  Speech.stop(); L.state = 'idle';
+  renderListenDetail();
+  const res = $('#listen-result'); if(res) res.scrollIntoView({block:'start',behavior:smooth()});
+}
+function resetListen(){
+  if(Date.now() - L.gradedAt < 800) return;   // 防連點
+  Speech.stop();
+  S.draft.listen = {pid:L.pid, answers:{}, mode:'listen', graded:false, sec:0}; save();
+  L.cur = 0; L.state = 'idle'; L.warnGrade = false; L.warnReveal = false;
+  renderListenDetail();
+  window.scrollTo({top:0,behavior:smooth()});
+}
+function gotoEvidence(i){
+  const el = $$('#view-listen .passage .s')[i]; if(!el) return;
+  el.scrollIntoView({block:'center',behavior:smooth()});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+function renderListenDetail(keepScroll){
+  const v = $('#view-listen'); const y = scrollY;
+  v.innerHTML = '';
+  const p = PBY[L.pid], d = D();
+  Clock.target = d.graded ? null : d;
+  const evMap = {};
+  if(d.graded) p.q.forEach((q,i)=>{ if(q.ev!=null) (evMap[q.ev] = evMap[q.ev] || []).push(i+1); });
+
+  const player = h('div',{class:'player'},
+    h('div',{class:'pl-row'},
+      h('button',{type:'button',class:'play','aria-label':'播放',onclick:lPlayToggle,html:ICON.play}),
+      h('div',{class:'pl-info'})),
+    h('div',{class:'track','aria-label':'句子進度：點一段重聽那一句'}, p.s.map((_,i)=>h('button',{type:'button','aria-label':'重聽第 '+(i+1)+' 句',onclick:()=>lPlayOne(i)}))),
+    h('div',{class:'pl-actions'},
+      h('button',{type:'button',class:'tbtn',onclick:lRestart,html:ICON.restart+'<span>從頭</span>'}),
+      h('button',{type:'button',class:'tbtn',onclick:()=>lPlayOne(L.cur),html:ICON.replay+'<span>重聽這句</span>'}),
+      h('span',{class:'sp'}),
+      h('div',{class:'seg','aria-label':'語速'}, [0.75,1,1.25].map(r=>h('button',{type:'button','data-rate':r,class:S.rate===r?'on':'',onclick:()=>lSetRate(r),'aria-label':'語速 '+r+' 倍'}, r+'×')))),
+    !Speech.ok ? h('div',{class:'notice'}, h('b',{},'此瀏覽器不支援語音朗讀'),'請改用最新版 Chrome、Safari 或 Edge。你仍可閱讀原文並作答。') : '');
+
+  const textArea = h('div',{class:'text-area',id:'text-area'});
+  if(d.mode==='read'){
+    textArea.append(h('div',{class:'passage',lang:'en'}, p.s.map((s,i)=>[
+      h('span',{class:'s'+(evMap[i]?' ev':''),role:'button',tabindex:'0','aria-label':'重聽：'+s,
+        onclick:()=>lPlayOne(i), onkeydown:e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); lPlayOne(i); } }},
+        evMap[i] ? evMap[i].map(n=>h('span',{class:'qbadge'},'Q'+n)) : '', s), ' '])),
+      h('p',{class:'tiny',style:'margin-top:10px'}, d.graded ? '綠色底線的句子是答案的依據，Q 編號對應下方題目。點任何一句可以重聽。' : '點任何一句可以只重聽那一句。'));
+  }
+
+  const qs = h('div',{}, p.q.map((q,i)=>{
+    const box = h('div',{class:'q'},
+      h('div',{class:'qn'}, 'Q'+(i+1)+'　'+({gap:'填空・一個字或數字',tfng:'TRUE / FALSE / NOT GIVEN',mcq:'單選'}[q.type])),
+      h('div',{class:'qt',lang:'en'}, q.q));
+    const right = d.graded && isRight(q,i);
+    if(q.type==='gap'){
+      const inp = h('input',{type:'text',class:'gap'+(d.graded?(right?' right':' wrong'):''),maxlength:'40',autocomplete:'off',autocapitalize:'off',spellcheck:'false',
+        'aria-label':'Q'+(i+1)+' 答案',placeholder:'輸入你聽到的字',disabled:d.graded,enterkeyhint:'done'});
+      inp.value = d.answers[i] || '';
+      inp.addEventListener('input', ()=>{ if(inp.value.trim()) d.answers[i] = inp.value.slice(0,40); else delete d.answers[i]; onAnswerChange(); });
+      box.append(inp);
+    } else {
+      const opts = q.type==='tfng' ? ['TRUE','FALSE','NOT GIVEN'] : q.opts;
+      box.append(h('div',{class:'choices'+(q.type==='tfng'?' tf':''),role:'radiogroup'}, opts.map((o,k)=>{
+        const val = q.type==='tfng' ? o : k;
+        let cls = 'choice';
+        if(d.graded){ if(val===q.a) cls+=' right'; else if(d.answers[i]===val) cls+=' wrong'; }
+        else if(d.answers[i]===val) cls+=' sel';
+        return h('button',{type:'button',class:cls,role:'radio','aria-checked':String(d.answers[i]===val),disabled:d.graded,lang:'en',
+          onclick:e=>{ d.answers[i]=val; $$('.choice',box).forEach(b=>{ b.classList.remove('sel'); b.setAttribute('aria-checked','false'); }); e.currentTarget.classList.add('sel'); e.currentTarget.setAttribute('aria-checked','true'); onAnswerChange(); }},
+          q.type==='mcq' ? 'ABCD'[k]+'.　'+o : o);
+      })));
+    }
+    if(d.graded){
+      const answered = isAnswered(q,i);
+      const correct = q.type==='gap' ? q.a[0] : q.type==='tfng' ? q.a : 'ABCD'[q.a]+'. '+q.opts[q.a];
+      box.append(h('div',{class:'expl '+(right?'ok':'no')},
+        h('b',{}, right ? '答對了' : (answered ? '答錯了' : '未作答')+'・正確答案：'+correct),
+        q.zh,
+        q.ev!=null
+          ? h('div',{class:'links'}, h('button',{type:'button',class:'tbtn',onclick:()=>gotoEvidence(q.ev)},'看原文依據（第 '+(q.ev+1)+' 句）'), h('button',{type:'button',class:'tbtn',onclick:()=>lPlayOne(q.ev)},'重聽這一句'))
+          : h('div',{class:'tiny',style:'margin-top:4px'},'NOT GIVEN：原文沒有對應的依據句。')));
+    }
+    return box;
+  }));
+
+  const score = d.graded ? p.q.filter((q,i)=>isRight(q,i)).length : 0;
+  const idx = PASSAGES.indexOf(p), next = PASSAGES[idx+1] || null;
+  v.append(
+    h('a',{class:'back',href:'#listen',html:ICON.back+'<span>聽讀</span>'}),
+    h('div',{class:'phead',style:'padding-top:0'},
+      h('span',{class:'tag lv'+p.lv}, h('span',{class:'dot'}), LEVELS[p.lv]+'・'+p.topic),
+      h('h1',{class:'h1 en',lang:'en',style:'font-size:26px;font-weight:500;margin-top:6px'}, p.title),
+      h('p',{class:'sub'}, p.zh),
+      h('div',{class:'steps',id:'listen-steps'})),
+    player, textArea,
+    d.graded ? h('div',{class:'score-card panel rise',id:'listen-result'},
+      h('div',{class:'label',style:'color:var(--green-2)'},'Result'),
+      h('div',{style:'display:flex;align-items:baseline;gap:12px;margin-top:6px'},
+        h('span',{class:'en',style:'font-size:36px;color:var(--green);line-height:1'}, score+' / '+p.q.length),
+        h('span',{class:'small muted'}, d.sec>=1 ? '用時 '+fmtDur(d.sec) : '')),
+      h('p',{class:'small',style:'margin:8px 0 0;color:var(--ink-2)'}, score===p.q.length ? '全部答對。耳朵和眼睛都跟上了。' : '對照下方解說與原文的依據句，看看差在哪裡，再練一次會更穩。')) : '',
+    h('div',{class:'qsec'}, h('div',{class:'qhead'}, h('span',{class:'h2'},'題目'), h('span',{class:'tiny'}, p.q.length+' 題')), qs),
+    d.graded
+      ? h('div',{class:'actionbar'}, h('div',{class:'row'},
+          h('button',{type:'button',class:'btn secondary',id:'redo-btn',onclick:resetListen,html:ICON.replay+'<span>重做</span>'}),
+          next ? h('a',{class:'btn grow',href:'#listen/'+next.id,html:'<span>下一篇</span>'+ICON.arrow}) : h('a',{class:'btn grow',href:'#home',html:'<span>回到今天</span>'})))
+      : h('div',{class:'actionbar',id:'grade-bar'})
+  );
+  if(d.mode!=='read') renderVeil();
+  updateGradeBar(); updateSteps(); updatePlayer();
+  if(keepScroll) scrollTo(0,y);
+}
+
+/* =========================================================
+   US3 口說
+   ========================================================= */
+const P = {tid:null, placed:[], bank:[], result:null, badIdx:-1, okAt:0, cur:-1, playing:false, view:'step'};
+const SD = () => S.draft.speak;
+const plainS = s => s.replace(/[\[\]]/g,'');
+const kwOf = s => [...s.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]);
+const blankS = s => esc(s).replace(/\[([^\]]+)\]/g,(m,k)=>'<span class="blank">'+k.split(' ').map(w=>w[0]+'_'.repeat(Math.max(2,w.length-1))).join(' ')+'</span>');
+const kwHtml = s => esc(s).replace(/\[([^\]]+)\]/g,'<span class="kw">$1</span>');
+function setupBuild(){
+  const item = TBY[P.tid].build[SD().b];
+  const tiles = item.chunks.map((c,i)=>({id:i,text:c}));
+  let sh = shuffle(tiles), tries = 0;
+  while(tiles.length>1 && sh.every((x,i)=>x.id===i) && tries++<10) sh = shuffle(tiles);
+  P.bank = sh; P.placed = []; P.result = null; P.badIdx = -1;
+}
+function stopScript(){ if(P.playing || P.cur>=0){ Speech.stop(); P.playing=false; P.cur=-1; updateScriptHL(); } }
+RENDER.speak = function(tid){
+  if(tid && TBY[tid]){
+    if(!SD() || SD().tid!==tid){ S.draft.speak = {tid, step:1, b:0, sec:0, recs:0, done:false}; Rec.clearClip(); save(); }
+    if(P.tid!==tid){ P.tid = tid; setupBuild(); }
+    P.view = SD().done ? 'done' : 'step';
+    P.playing = false; P.cur = -1;
+    renderSpeakDetail();
+  } else renderSpeakList();
+};
+function renderSpeakList(){
+  const v = $('#view-speak'); v.innerHTML = '';
+  const d = SD();
+  v.append(
+    h('div',{class:'phead'}, h('div',{class:'label'},'Speaking'), h('h1',{class:'h1'},'口說'),
+      h('p',{class:'sub'},'從組句、跟讀開始，提示一步步減少，直到不看稿也能回答。')),
+    d && !d.done && (d.step>1 || d.b>0)
+      ? h('a',{class:'resume',href:'#speak/'+d.tid}, h('div',{}, h('b',{},'繼續上次：'+TBY[d.tid].zh), h('span',{},'進行到「'+STEP_NAMES[d.step-1]+'」')), h('span',{html:ICON.chev}))
+      : '',
+    h('div',{class:'rows'}, TASKS.map(t=>{
+      const r = S.speaking[t.id] || {max:0};
+      return h('a',{class:'lrow',href:'#speak/'+t.id},
+        h('span',{class:'ln',style:'font-size:14px;font-family:var(--sans);font-weight:600;letter-spacing:.04em'}, t.part.replace('Part ','P')),
+        h('span',{class:'lt'}, h('b',{lang:'en'}, t.q), h('span',{}, t.part+'・'+t.zh)),
+        h('span',{class:'ls'+(r.max>=4?' ok':'')}, r.max>=4 ? '已完成' : r.max ? '練到第 '+(r.max+1)+' 步' : '未練習'));
+    })));
+}
+function goStep(n){
+  const d = SD();
+  if(n<1 || n>5) return;
+  stopScript(); Speech.stop();
+  d.step = n;
+  if(n>=2){
+    const r = S.speaking[P.tid] || (S.speaking[P.tid]={max:0,built:0});
+    const was = r.max;
+    r.max = Math.max(r.max, n-1);
+    if(r.max>=4 && was<4) toast('這一題已記為完成。錄下你的回答，聽聽看吧。');
+  }
+  save();
+  renderSpeakDetail();
+  window.scrollTo({top:0,behavior:smooth()});
+}
+function placeTile(id){ if(P.result==='ok') return; const i = P.bank.findIndex(x=>x.id===id); if(i<0) return; P.placed.push(P.bank.splice(i,1)[0]); P.result=null; P.badIdx=-1; renderBuild(); }
+function unplaceTile(id){ if(P.result==='ok') return; const i = P.placed.findIndex(x=>x.id===id); if(i<0) return; P.bank.push(P.placed.splice(i,1)[0]); P.result=null; P.badIdx=-1; renderBuild(); }
+function checkBuild(){
+  if(P.result==='ok') return;
+  const d = SD(), item = TBY[P.tid].build[d.b];
+  if(!P.placed.length){ P.result='empty'; renderBuild(); return; }
+  const bad = P.placed.findIndex((x,i)=>x.text!==item.chunks[i]);
+  if(bad>=0){ P.result='wrong'; P.badIdx=bad; }
+  else if(P.placed.length<item.chunks.length){ P.result='partial'; P.badIdx=-1; }
+  else {
+    P.result='ok'; P.badIdx=-1; P.okAt=Date.now();
+    const r = S.speaking[P.tid] || (S.speaking[P.tid]={max:0,built:0});
+    r.built = Math.max(r.built, d.b+1); save();
+    Speech.play([item.chunks.join(' ')], {rate:S.rate});
+  }
+  renderBuild();
+}
+function renderBuild(){
+  const host = $('#step-host'); if(!host) return;
+  host.innerHTML = '';
+  const t = TBY[P.tid], d = SD(), item = t.build[d.b];
+  const sentence = item.chunks.join(' ');
+  const msgs = {
+    empty:['info','先點下方的詞組，依序放進上面的框框。'],
+    wrong:['no','第 '+(P.badIdx+1)+' 個詞組的位置不對（已標出）。點它可以放回去，再試一次。'],
+    partial:['info','到目前為止順序都對，還有 '+P.bank.length+' 個詞組沒放。'],
+    ok:['ok','完全正確。已經幫你念一次，跟著說說看。']
+  };
+  host.append(
+    h('div',{class:'step-intro'}, h('b',{},'組句 '+(d.b+1)+' / '+t.build.length), h('p',{},'依照中文意思，按順序點選詞組。')),
+    h('div',{class:'zh-hint'}, item.zh),
+    h('div',{class:'drop'+(P.result==='ok'?' ok':''),'aria-label':'答案區（點詞組可以放回去）'},
+      P.placed.length ? P.placed.map((x,i)=>h('button',{type:'button',class:'tile'+(i===P.badIdx?' bad':''),lang:'en',disabled:P.result==='ok',onclick:()=>unplaceTile(x.id)}, x.text))
+                      : h('span',{class:'ph'},'點下方的詞組，放到這裡')),
+    h('div',{class:'bank','aria-label':'可選的詞組'}, P.bank.map(x=>h('button',{type:'button',class:'tile',lang:'en',onclick:()=>placeTile(x.id)}, x.text))),
+    P.result ? h('div',{class:'fb '+msgs[P.result][0],role:'status'}, msgs[P.result][1]) : '',
+    P.result==='ok' ? h('div',{class:'listen-row'}, ibtn('play','再聽一次這句',()=>Speech.play([sentence],{rate:S.rate}),'ibtn sm'), h('span',{class:'small en',lang:'en'}, sentence)) : ''
+  );
+  const bar = $('#speak-bar'); if(!bar) return;
+  bar.innerHTML = '';
+  if(P.result==='ok'){
+    bar.append(h('div',{class:'row'}, d.b < t.build.length-1
+      ? h('button',{type:'button',class:'btn wide',id:'build-next',onclick:()=>{ if(Date.now()-P.okAt<800) return; Speech.stop(); d.b++; save(); setupBuild(); renderBuild(); },html:'<span>下一句</span>'+ICON.arrow})
+      : h('button',{type:'button',class:'btn wide',id:'build-next',onclick:()=>{ if(Date.now()-P.okAt<800) return; goStep(2); },html:'<span>下一步：跟讀</span>'+ICON.arrow})));
+  } else {
+    bar.append(h('div',{class:'row'},
+      h('button',{type:'button',class:'btn secondary',id:'build-reset',disabled:!P.placed.length,onclick:()=>{ P.bank=P.bank.concat(P.placed); P.placed=[]; P.result=null; P.badIdx=-1; renderBuild(); }},'全部放回'),
+      h('button',{type:'button',class:'btn grow',id:'build-check',onclick:checkBuild},'檢查')));
+  }
+}
+function playScript(start){
+  const list = TBY[P.tid].s.map(plainS);
+  if(P.playing && start==null){ stopScript(); return; }
+  const only = start!=null;
+  const ok = Speech.play(only ? [list[start]] : list, {rate:S.rate,
+    onSentence:i=>{ P.cur = only ? start : i; updateScriptHL(); },
+    onEnd:()=>{ P.playing=false; P.cur=-1; updateScriptHL(); }});
+  if(ok){ P.playing=true; updateScriptHL(); }
+}
+function updateScriptHL(){
+  const v = $('#view-speak');
+  $$('[data-si]', v).forEach(el=>el.classList.toggle('cur', +el.dataset.si===P.cur));
+  const b = $('#play-model', v);
+  if(b) b.innerHTML = (P.playing?ICON.pause:ICON.play)+'<span>'+(P.playing?'停止示範':'聽完整示範')+'</span>';
+}
+function renderSpeakDetail(){
+  const v = $('#view-speak'); v.innerHTML = '';
+  Rec.cancel();
+  const t = TBY[P.tid], d = SD();
+  if(P.view==='done'){ renderSpeakDone(v, t, d); return; }
+  Clock.target = d;
+  const step = d.step;
+
+  v.append(
+    h('a',{class:'back',href:'#speak',html:ICON.back+'<span>口說</span>'}),
+    h('div',{class:'prompt-card'},
+      h('div',{class:'label'}, t.part+'・'+t.zh),
+      h('div',{class:'qtext',lang:'en'}, t.q),
+      t.cue ? h('ul',{lang:'en'}, t.cue.map(c=>h('li',{},c))) : ''),
+    h('div',{class:'stepper',role:'list','aria-label':'練習步驟'}, STEP_NAMES.map((n,i)=>h('button',{type:'button',role:'listitem',class:(i+1===step?'on':'')+(i+1<step?' done':''),
+      'aria-label':'第 '+(i+1)+' 步：'+n+(i+1===step?'（目前）':''),onclick:()=>goStep(i+1)}, h('span',{class:'sb'}), h('span',{class:'sl'}, n)))),
+    h('div',{id:'step-host'}),
+    h('div',{class:'actionbar',id:'speak-bar'})
+  );
+  if(step===1){ renderBuild(); return; }
+
+  const stage = step-1, st = STAGES[stage-1];
+  const host = $('#step-host');
+  host.append(h('div',{class:'step-intro'}, h('b',{}, '第 '+step+' 步・'+STEP_NAMES[step-1]), h('p',{}, st.hint)));
+  const keyAct = fn => e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } };
+  if(stage===1) host.append(h('div',{class:'script',lang:'en'}, t.s.map((s,i)=>[h('span',{class:'s','data-si':i,role:'button',tabindex:'0',html:kwHtml(s),onclick:()=>playScript(i),onkeydown:keyAct(()=>playScript(i))}),' '])));
+  else if(stage===2) host.append(h('div',{class:'script',lang:'en'}, t.s.map((s,i)=>[h('span',{class:'s','data-si':i,role:'button',tabindex:'0',html:blankS(s),onclick:()=>playScript(i),onkeydown:keyAct(()=>playScript(i))}),' '])));
+  else if(stage===3) host.append(h('div',{class:'kw-lines'}, t.s.map((s,i)=>h('button',{type:'button',class:'kw-line','data-si':i,onclick:()=>playScript(i),'aria-label':'第 '+(i+1)+' 句的關鍵字，點一下聽示範'},
+      h('span',{class:'n'}, String(i+1)), kwOf(s).map(k=>h('span',{class:'k',lang:'en'},k))))));
+  else host.append(h('div',{class:'solo'}, h('div',{class:'big'},'輪到你了'), h('p',{}, t.tip), h('p',{},'說不出來也沒關係，可以回到上一步再看一次。')));
+
+  host.append(h('div',{class:'listen-row'},
+    h('button',{type:'button',class:'btn secondary',id:'play-model',onclick:()=>playScript(null),html:ICON.play+'<span>聽完整示範</span>'}),
+    h('div',{class:'seg','aria-label':'語速'}, [0.75,1,1.25].map(rt=>h('button',{type:'button',class:S.rate===rt?'on':'','aria-label':'語速 '+rt+' 倍',
+      onclick:e=>{ S.rate=rt; save(); $$('button',e.currentTarget.parentNode).forEach(b=>b.classList.remove('on')); e.currentTarget.classList.add('on'); if(P.playing){ stopScript(); playScript(null); } }}, rt+'×')))));
+  if(!Speech.ok) host.append(h('div',{class:'notice'}, h('b',{},'此瀏覽器不支援語音朗讀'),'無法播放示範語音，但仍可看講稿練習與錄音。'));
+  const recBox = h('div',{class:'rec'});
+  host.append(recBox);
+  Rec.bind(recBox);
+
+  const bar = $('#speak-bar');
+  bar.append(h('div',{class:'row'},
+    h('button',{type:'button',class:'btn secondary',id:'step-prev',onclick:()=>goStep(step-1)},'上一步'),
+    step<5
+      ? h('button',{type:'button',class:'btn grow',id:'step-next',onclick:()=>goStep(step+1),html:'<span>下一步：'+STEP_NAMES[step]+'</span>'+ICON.arrow})
+      : h('button',{type:'button',class:'btn grow',id:'step-finish',onclick:()=>{ stopScript(); Rec.cancel(); d.done = true; save(); P.view='done'; renderSpeakDetail(); window.scrollTo(0,0); }},'完成這一題')));
+  updateScriptHL();
+}
+function renderSpeakDone(v, t, d){
+  Clock.target = null;
+  const r = S.speaking[t.id] || {max:0,built:0};
+  const idx = TASKS.indexOf(t), next = TASKS.slice(idx+1).concat(TASKS.slice(0,idx)).find(x=>!(S.speaking[x.id] && S.speaking[x.id].max>=4));
+  v.append(h('div',{class:'rise'},
+    h('a',{class:'back',href:'#speak',html:ICON.back+'<span>口說</span>'}),
+    h('div',{class:'result-hero'}, h('div',{class:'label'}, t.part+' complete'), h('h2',{},'你把它說出來了'),
+      h('p',{}, '從看稿跟讀，到不看提示回答。每多練一次，下一次開口就會更自然一點。')),
+    h('div',{class:'result-nums'},
+      h('div',{}, h('b',{}, r.built+' / '+t.build.length), h('span',{},'組句完成')),
+      h('div',{}, h('b',{}, String(d.recs||0)), h('span',{},'這次錄音')),
+      h('div',{}, h('b',{}, fmtShort(d.sec)), h('span',{},'用時'))),
+    h('p',{class:'small muted'},'題目：'+t.q),
+    h('div',{class:'actionbar'}, h('div',{class:'row'},
+      h('button',{type:'button',class:'btn secondary',id:'speak-again',onclick:()=>{ S.draft.speak={tid:t.id, step:2, b:0, sec:0, recs:0, done:false}; Rec.clearClip(); save(); P.view='step'; renderSpeakDetail(); }},'再練一次'),
+      next ? h('a',{class:'btn grow',href:'#speak/'+next.id,html:'<span>下一題</span>'+ICON.arrow}) : h('a',{class:'btn grow',href:'#home',html:'<span>回到今天</span>'})))
+  ));
+}
+
+/* =========================================================
+   資料來源
+   ========================================================= */
+RENDER.sources = function(){
+  const v = $('#view-sources'); v.innerHTML = '';
+  const src = [
+    ['IELTS 官方網站','https://ielts.org/','IELTS 由 British Council、IDP IELTS 與 Cambridge 共同擁有的官方網站。'],
+    ['IELTS 官方備考資源','https://ielts.org/take-a-test/preparation-resources','官方免費範例題、練習資源與合作機構的備考連結。'],
+    ['IELTS Academic 考試架構','https://ielts.org/take-a-test/test-types/ielts-academic-test','聽、說、讀、寫四個部分的時間與結構說明。'],
+    ['IELTS Academic 聽力題型說明','https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening','本站聽讀練習的填空題型參考此頁的題型描述。'],
+    ['IELTS Academic 閱讀題型說明','https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading','本站 TRUE / FALSE / NOT GIVEN 與單選題型參考此頁。'],
+    ['IELTS Academic 口說題型說明','https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking','本站 Part 1、Part 2 提示卡與 Part 3 的題目形式參考此頁。'],
+    ['British Council LearnEnglish','https://learnenglish.britishcouncil.org/','British Council 的免費英語學習網站，依聽、說、讀、寫、文法、字彙分類。']
+  ];
+  v.append(
+    h('div',{class:'phead'}, h('div',{class:'label'},'Sources'), h('h1',{class:'h1'},'教材與資料來源')),
+    h('h2',{class:'h2',style:'margin-top:16px'},'原創教材'),
+    h('ul',{class:'prose'},
+      h('li',{},'所有單字例句、中文解說、近義詞比較、4 篇聽讀短文與題目、3 題口說示範答案，都是為本站撰寫的原創教學內容，沒有複製 IELTS 官方或其他出版社的題目。'),
+      h('li',{},'短文中的公司、調查與人物情境是教學用的虛構內容，不是真實新聞或研究報告；都市熱島效應、心理學再現性危機等背景概念為一般公認知識。'),
+      h('li',{},'音標採英式發音標記（IPA），拼字採英式拼法（例如 urbanisation、programme）。'),
+      h('li',{},'示範語音由瀏覽器內建語音合成朗讀，聲音與口音會因裝置而不同，並非真人錄音。')),
+    h('h2',{class:'h2',style:'margin-top:28px'},'外部參考資料'),
+    h('p',{class:'sub'},'題型與學習資源的參考來源，連結皆於 2026-12-10 確認可以開啟。'),
+    h('ul',{class:'src'}, src.map(([t,u,d])=>h('li',{}, h('a',{href:u,target:'_blank',rel:'noopener'}, t), h('p',{}, d), h('small',{}, u)))),
+    h('h2',{class:'h2',style:'margin-top:28px'},'隱私與使用提醒'),
+    h('ul',{class:'prose'},
+      h('li',{},'學習紀錄（作答、待複習、收藏、進度與練習時間）只存在這台裝置的瀏覽器，不會上傳；清除瀏覽器資料、使用無痕模式或換裝置，紀錄都不會保留。'),
+      h('li',{},'練習時間只計算畫面開著、且最近 90 秒內有操作或正在播放語音的時間。'),
+      h('li',{},'錄音只在這次瀏覽中暫存，不會上傳或儲存；離開口說頁面後就會清除。'),
+      h('li',{},'錄音需要以 https 網址（例如 GitHub Pages）或 localhost 開啟。')),
+    h('div',{class:'foot'}, h('a',{href:'#home'},'回到今天'))
+  );
+};
+
+/* ---------- 啟動 ---------- */
+S = load();
+if(S.round && !S.round.done) V.mode = S.round.mode;
+if(!location.hash) history.replaceState(null,'','#home');
+route();
+</script>
+</body>
+</html>
