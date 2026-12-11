@@ -950,10 +950,16 @@ const Speech = (()=>{
     if(!ok) return;
     const vs = speechSynthesis.getVoices() || [];
     const en = vs.filter(v=>/^en([-_]|$)/i.test(v.lang));
-    for(const p of ['en-GB','en-AU','en-IE','en-US']){
-      const v = en.find(v=>v.lang.replace('_','-').toLowerCase()===p.toLowerCase());
-      if(v){ voice = v; return; }
-    }
+    // 優先女聲：先依英式→澳式→愛爾蘭→美式找已知女聲，找不到才退回同語系其他聲音
+    const FEMALE = /female|kate|serena|stephanie|martha|flo|sandy|shelley|karen|catherine|matilda|moira|samantha|allison|ava|susan|victoria|zoe|nicky|hazel|libby|sonia|maisie|mia|natasha|emily|zira|aria|jenny|michelle|tessa|fiona|veena/i;
+    const MALE = /\bmale|daniel|arthur|oliver|rishi|fred|alex|george|ryan|thomas|gordon|lee|aaron|tom|guy|david|mark|james|william|reed|rocko|eddy|grandpa/i;
+    const LANGS = ['en-GB','en-AU','en-IE','en-US'];
+    const byLang = p => en.filter(v=>v.lang.replace('_','-').toLowerCase()===p.toLowerCase());
+    for(const p of LANGS){ const v = byLang(p).find(v=>FEMALE.test(v.name) && !/\bmale/i.test(v.name.replace(/female/i,''))); if(v){ voice = v; return; } }
+    const fem = en.find(v=>FEMALE.test(v.name) && !/\bmale/i.test(v.name.replace(/female/i,'')));
+    if(fem){ voice = fem; return; }
+    for(const p of LANGS){ const v = byLang(p).find(v=>!MALE.test(v.name)); if(v){ voice = v; return; } }
+    for(const p of LANGS){ const v = byLang(p)[0]; if(v){ voice = v; return; } }
     voice = en[0] || null;
   }
   if(ok){
