@@ -950,15 +950,29 @@ const Speech = (()=>{
     if(!ok) return;
     const vs = speechSynthesis.getVoices() || [];
     const en = vs.filter(v=>/^en([-_]|$)/i.test(v.lang));
-    // 優先女聲：先依英式→澳式→愛爾蘭→美式找已知女聲，找不到才退回同語系其他聲音
-    const FEMALE = /female|kate|serena|stephanie|martha|flo|sandy|shelley|karen|catherine|matilda|moira|samantha|allison|ava|susan|victoria|zoe|nicky|hazel|libby|sonia|maisie|mia|natasha|emily|zira|aria|jenny|michelle|tessa|fiona|veena/i;
-    const MALE = /\bmale|daniel|arthur|oliver|rishi|fred|alex|george|ryan|thomas|gordon|lee|aaron|tom|guy|david|mark|james|william|reed|rocko|eddy|grandpa/i;
-    const LANGS = ['en-GB','en-AU','en-IE','en-US'];
-    const byLang = p => en.filter(v=>v.lang.replace('_','-').toLowerCase()===p.toLowerCase());
-    for(const p of LANGS){ const v = byLang(p).find(v=>FEMALE.test(v.name) && !/\bmale/i.test(v.name.replace(/female/i,''))); if(v){ voice = v; return; } }
-    const fem = en.find(v=>FEMALE.test(v.name) && !/\bmale/i.test(v.name.replace(/female/i,'')));
+    if(!en.length) return; // iOS Safari 一開始可能拿不到清單：保留原設定，播放時再選
+    // 依偏好順序挑自然的女聲（英式優先，其次澳式、愛爾蘭、美式）；
+    // 刻意不選 Flo、Sandy、Shelley、Grandma 等機器感的趣味聲音
+    const PREF = ['martha','kate','serena','stephanie','google uk english female','sonia','libby','maisie','hazel',
+      'karen','catherine','matilda','natasha','moira','samantha','ava','allison','susan','zoe','nicky','victoria',
+      'google us english','aria','jenny','michelle','zira'];
+    const nm = v => (v.name||'').toLowerCase();
+    const rank = v => {
+      const n = nm(v);
+      const i = PREF.findIndex(p => new RegExp('(^|[^a-z])'+p+'([^a-z]|$)').test(n));
+      if(i<0) return 1e9;
+      return i*10 - (/enhanced|premium|neural|natural|online/.test(n) ? 5 : 0) - (v.localService===false ? 0 : 1);
+    };
+    let best = null, br = 1e9;
+    for(const v of en){ const r = rank(v); if(r<br){ br = r; best = v; } }
+    if(best){ voice = best; return; }
+    // 找不到已知女聲：選名稱含 female 的，再退回不像男聲的英文聲音
+    const MALE = /\bmale|daniel|arthur|oliver|rishi|fred|alex|george|ryan|thomas|gordon|aaron|tom|guy|david|mark|james|william|reed|rocko|eddy|grandpa|junior|ralph|albert/;
+    const LANGS = ['en-gb','en-au','en-ie','en-us'];
+    const byLang = p => en.filter(v=>v.lang.replace('_','-').toLowerCase()===p);
+    const fem = en.find(v=>/female/.test(nm(v)));
     if(fem){ voice = fem; return; }
-    for(const p of LANGS){ const v = byLang(p).find(v=>!MALE.test(v.name)); if(v){ voice = v; return; } }
+    for(const p of LANGS){ const v = byLang(p).find(v=>!MALE.test(nm(v))); if(v){ voice = v; return; } }
     for(const p of LANGS){ const v = byLang(p)[0]; if(v){ voice = v; return; } }
     voice = en[0] || null;
   }
@@ -970,6 +984,7 @@ const Speech = (()=>{
   function stop(){ token++; if(ok){ try{ speechSynthesis.cancel(); }catch(e){} } live.length = 0; }
   function play(list, {start=0, rate=1, onSentence, onEnd}={}){
     if(!ok){ toast('這個瀏覽器不支援語音朗讀。建議改用最新版 Chrome、Safari 或 Edge；你仍然可以閱讀文字並作答。', 7000); return false; }
+    pickVoice(); // iOS Safari 不一定會觸發 voiceschanged，每次播放前重新確認聲音
     const wasBusy = speechSynthesis.speaking || speechSynthesis.pending;
     stop();
     const my = token;
