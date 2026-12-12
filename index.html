@@ -151,6 +151,7 @@ main{overflow-x:clip}  /* 翻卡動畫期間不產生水平捲動；clip 不會�
 .today{margin-top:var(--s5);position:relative;overflow:hidden;padding:20px 20px 18px}
 .today .art{position:absolute;right:-6px;top:6px;width:160px;height:72px;opacity:.9;pointer-events:none}
 .today .art .hill{fill:var(--paper)}
+.today .label,.today .t-title,.today .t-en,.today .t-meta,.today .btn{position:relative}
 .today .t-title{font-size:19px;font-weight:600;line-height:1.4;margin:10px 0 2px;max-width:78%}
 .today .t-en{font-family:var(--serif);font-size:15px;color:var(--ink-2)}
 .today .t-meta{font-size:13px;color:var(--muted);margin:6px 0 16px}
@@ -418,6 +419,7 @@ main{overflow-x:clip}  /* 翻卡動畫期間不產生水平捲動；clip 不會�
       <a href="#vocab" data-route="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 9h6M9 12.5h6M9 16h3"/></svg><span>單字</span></a>
       <a href="#listen" data-route="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg><span>聽讀</span></a>
       <a href="#speak" data-route="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg><span>口說</span></a>
+      <a href="#progress" data-route="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="8" width="3" height="10" rx="1"/><rect x="15.5" y="4.5" width="3" height="13.5" rx="1"/></svg><span>進度</span></a>
       <a href="#sources" data-route="sources" class="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10"/></svg><span>來源</span></a>
     </nav>
   </div>
@@ -428,6 +430,7 @@ main{overflow-x:clip}  /* 翻卡動畫期間不產生水平捲動；clip 不會�
   <section id="view-vocab" class="view" hidden></section>
   <section id="view-listen" class="view" hidden></section>
   <section id="view-speak" class="view" hidden></section>
+  <section id="view-progress" class="view" hidden></section>
   <section id="view-sources" class="view" hidden></section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1199,14 +1202,14 @@ function recommend(){
     return {label:'繼續上次的聽讀', title:p.zh, en:p.title, meta:'已作答 '+Object.keys(dl.answers).length+' / '+p.q.length+' 題', cta:'繼續', go:()=>{ location.hash='#listen/'+p.id; }};
   }
   if(R && !R.done && R.res.length>0){
-    return {label:'繼續上次的單字', title:'還剩 '+(R.ids.length-R.res.length)+' 個字就完成這一組', meta:'已完成 '+R.res.length+' / '+R.ids.length, cta:'繼續', go:()=>{ V.mode=R.mode; location.hash='#vocab'; }};
+    return {label:'繼續上次的單字', title:'還剩 '+(R.ids.length-R.res.length)+' 個字就完成這一組', meta:'已完成 '+R.res.length+' / '+R.ids.length, cta:'繼續', go:()=>{ V.mode=R.mode; location.hash='#vocab/go'; }};
   }
   if(ds && !ds.done && (ds.step>1 || ds.b>0) && !(S.speaking[ds.tid] && S.speaking[ds.tid].max>=4)){
     const t = TBY[ds.tid];
     return {label:'繼續上次的口說', title:t.zh+'（'+t.part+'）', en:t.q, meta:'進行到「'+STEP_NAMES[ds.step-1]+'」', cta:'繼續', go:()=>{ location.hash='#speak/'+t.id; }};
   }
   const rv = Object.keys(S.review).length;
-  if(rv >= 3) return {label:'今日推薦', title:'複習 '+rv+' 個還不熟的字', meta:'約 2 分鐘・連續答對兩次就會移出清單', cta:'開始複習', go:()=>{ V.mode='review'; startRound('review'); location.hash='#vocab'; }};
+  if(rv >= 3) return {label:'今日推薦', title:'複習 '+rv+' 個還不熟的字', meta:'約 2 分鐘・連續答對兩次就會移出清單', cta:'開始複習', go:()=>openVocab('review')};
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/864e5);
   const kinds = ['vocab','listen','speak'];
   for(let k=0;k<3;k++){
@@ -1214,7 +1217,7 @@ function recommend(){
     if(kind==='vocab'){
       const t = TOPIC_BY[nextTopic()];
       if(WORDS.some(w=>w.t===t.id && !isMastered(w.id)))
-        return {label:'今日推薦', title:'6 個「'+t.name+'」主題單字', en:t.en, meta:'約 3 分鐘・先猜，再揭曉', cta:'開始', go:()=>{ V.mode='learn'; startRound('learn', t.id); location.hash='#vocab'; }};
+        return {label:'今日推薦', title:'6 個「'+t.name+'」主題單字', en:t.en, meta:'約 3 分鐘・先猜，再揭曉', cta:'開始', go:()=>openVocab('learn', t.id)};
     }
     if(kind==='listen'){
       const p = PASSAGES.find(p=>!S.passages[p.id]);
@@ -1225,7 +1228,7 @@ function recommend(){
       if(t) return {label:'今日推薦', title:t.zh+'（'+t.part+'）', en:t.q, meta:'約 6 分鐘・從組句走到獨立口說', cta:'開始', go:()=>{ location.hash='#speak/'+t.id; }};
     }
   }
-  return {label:'今日推薦', title:'挑一個主題，再熟悉一次', meta:'所有教材都練過了，複習會讓它們更牢固', cta:'開始', go:()=>{ V.mode='learn'; startRound('learn'); location.hash='#vocab'; }};
+  return {label:'今日推薦', title:'挑一個主題，再熟悉一次', meta:'所有教材都練過了，複習會讓它們更牢固', cta:'開始', go:()=>openVocab('learn', 'all')};
 }
 
 /* =========================================================
@@ -1245,9 +1248,6 @@ RENDER.home = function(){
   const greet = hr<11 ? '早安' : hr<18 ? '午安' : '晚安';
   const wd = '日一二三四五六'[now.getDay()];
   const rec = recommend();
-  const wp = wordsPracticed(), pd = passagesDone(), td = tasksDone();
-  const mins = Math.floor(S.stats.seconds/60);
-  const anyData = wp || pd || td || S.stats.seconds >= 30;
 
   const today = h('div',{class:'panel today rise'},
     h('div',{html:ART}),
@@ -1257,36 +1257,20 @@ RENDER.home = function(){
     h('div',{class:'t-meta'}, rec.meta),
     h('button',{type:'button',class:'btn wide',id:'today-go',onclick:rec.go,html:'<span>'+esc(rec.cta)+'</span>'+ICON.arrow}));
 
-  const mod = (href, icon, name, desc, meta) => h('a',{class:'mod',href},
-    h('span',{class:'mi',html:ICON[icon]}), h('span',{class:'mt'}, h('b',{},name), h('span',{},desc)), h('span',{class:'mm'}, meta), h('span',{class:'chev',html:ICON.chev}));
+  const mod = (href, icon, name, desc) => h('a',{class:'mod',href},
+    h('span',{class:'mi',html:ICON[icon]}), h('span',{class:'mt'}, h('b',{},name), h('span',{},desc)), h('span',{class:'chev',html:ICON.chev}));
 
+  // 首頁只放「現在要練什麼」：三個入口＋一張推薦。累積與主題地圖在「進度」分頁。
   v.append(
     h('div',{class:'home-top'},
       h('div',{class:'greet'}, greet+'・'+(now.getMonth()+1)+' 月 '+now.getDate()+' 日 週'+wd),
-      h('p',{class:'tagline',lang:'en'},'A little closer to your future.'),
-      h('p',{class:'tagline-zh'},'每天一點英文，離嚮往的未來更近一點。')),
-    today,
+      h('p',{class:'tagline-zh'},'今天想練哪一項？')),
     h('nav',{class:'modules','aria-label':'學習模組'},
-      mod('#vocab','words','單字','先猜再揭曉・搭配詞與近義詞', wp+' / '+WORDS.length),
-      mod('#listen','listen','聽讀','同一篇短文：先聽、作答、再對照', pd+' / '+PASSAGES.length),
-      mod('#speak','speak','口說','從組句一步步走到獨立回答', td+' / '+TASKS.length)),
-    h('div',{class:'sec-title'}, h('span',{class:'h2'},'我的累積'), h('span',{class:'tiny'},'只記錄在這台裝置')),
-    anyData
-      ? h('div',{class:'stats'},
-          h('div',{class:'stat'}, h('b',{}, String(wp)), h('span',{},'練習過的字')),
-          h('div',{class:'stat'}, h('b',{}, String(pd)), h('span',{},'聽讀完成')),
-          h('div',{class:'stat'}, h('b',{}, String(td)), h('span',{},'口說完成')),
-          h('div',{class:'stat'}, h('b',{}, String(mins)), h('span',{},'練習分鐘')))
-      : h('p',{class:'empty-note'},'完成第一次練習後，這裡會記下你累積的字數、篇數與練習時間。'),
-    h('div',{class:'sec-title'}, h('span',{class:'h2'},'主題地圖'), h('span',{class:'tiny'},'答對且不在待複習＝已掌握')),
-    h('div',{class:'topic-list'}, TOPICS.map(t=>{
-      const ids = WORDS.filter(w=>w.t===t.id).map(w=>w.id);
-      const m = ids.filter(isMastered).length;
-      return h('button',{type:'button',class:'topic-row',onclick:()=>{ V.mode='learn'; startRound('learn', t.id); location.hash='#vocab'; }},
-        h('div',{class:'tr-top'}, h('b',{style:'font-weight:500'}, t.name), h('span',{}, m+' / '+ids.length)),
-        h('div',{class:'bar'}, h('i',{style:'width:'+Math.round(m/ids.length*100)+'%'})));
-    })),
-    h('div',{class:'foot'}, h('a',{href:'#sources'},'教材與資料來源'), h('span',{}, storageOK ? '學習紀錄只存在這台裝置的瀏覽器' : '⚠ 目前無法儲存學習紀錄'))
+      mod('#vocab','words','單字','8 個主題・先猜再揭曉'),
+      mod('#listen','listen','聽讀','依難度分類・先聽、作答、再對照'),
+      mod('#speak','speak','口說','Part 1／2／3・從組句走到獨立回答')),
+    today,
+    h('div',{class:'foot'}, h('a',{href:'#progress'},'看我的進度'), h('span',{}, storageOK ? '學習紀錄只存在這台裝置的瀏覽器' : '⚠ 目前無法儲存學習紀錄'))
   );
 };
 
@@ -1377,10 +1361,49 @@ function highlightWord(sentence, word){
   const re = new RegExp('\\b('+stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*)','i');
   return esc(sentence).replace(re, '<mark>$1</mark>');
 }
-RENDER.vocab = function(){
-  if(S.round && !S.round.done){ V.mode = S.round.mode; }
-  renderVocab();
+// #vocab ＝ 先選分類；#vocab/go ＝ 開始練這一組
+RENDER.vocab = function(p){
+  if(p==='go'){
+    if(S.round && !S.round.done){ V.mode = S.round.mode; }
+    renderVocab();
+  } else renderVocabHome();
 };
+function openVocab(mode, topic){
+  Speech.stop();
+  V.mode = mode;
+  startRound(mode, mode==='learn' ? (topic || 'all') : null);
+  if(location.hash==='#vocab/go'){ renderVocab(); window.scrollTo(0,0); }
+  else location.hash = '#vocab/go';
+}
+const VOCAB_LABEL = R => R.mode==='review' ? '待複習' : R.mode==='fav' ? '收藏' : R.topic==='all' ? '隨機・全部主題' : TOPIC_BY[R.topic].name;
+function renderVocabHome(){
+  const v = $('#view-vocab'); v.innerHTML = '';
+  const R = S.round, rv = Object.keys(S.review).length;
+  v.append(
+    h('div',{class:'phead'}, h('div',{class:'label'},'Vocabulary'), h('h1',{class:'h1'},'單字'),
+      h('p',{class:'sub'},'先選一個主題，每組 6 個字；或直接隨機開始。')),
+    R && !R.done && R.res.length
+      ? h('a',{class:'resume',href:'#vocab/go'}, h('div',{}, h('b',{},'繼續上次：'+VOCAB_LABEL(R)), h('span',{},'已完成 '+R.res.length+' / '+R.ids.length)), h('span',{html:ICON.chev}))
+      : '',
+    h('button',{type:'button',class:'btn wide',id:'vocab-random',style:'margin-top:16px',onclick:()=>openVocab('learn','all'),html:'<span>隨機 6 個字（全部主題）</span>'+ICON.arrow}),
+    h('div',{class:'sec-title'}, h('span',{class:'h2'},'主題'), h('span',{class:'tiny'},'已掌握 / 6')),
+    h('div',{class:'topic-list'}, TOPICS.map(t=>{
+      const ids = WORDS.filter(w=>w.t===t.id).map(w=>w.id);
+      const m = ids.filter(isMastered).length;
+      return h('button',{type:'button',class:'topic-row','data-topic':t.id,onclick:()=>openVocab('learn', t.id)},
+        h('div',{class:'tr-top'}, h('b',{style:'font-weight:500'}, t.name), h('span',{}, m+' / '+ids.length)),
+        h('div',{class:'bar'}, h('i',{style:'width:'+Math.round(m/ids.length*100)+'%'})));
+    })),
+    h('div',{class:'sec-title'}, h('span',{class:'h2'},'我的清單')),
+    h('div',{class:'rows',style:'margin-top:0'},
+      h('button',{type:'button',class:'lrow',style:'width:100%;text-align:left',onclick:()=>openVocab('review')},
+        h('span',{class:'lt'}, h('b',{},'待複習'), h('span',{},'答錯的字會放在這裡，連續答對兩次就離開')),
+        h('span',{class:'ls'}, rv+' 個')),
+      h('button',{type:'button',class:'lrow',style:'width:100%;text-align:left',onclick:()=>openVocab('fav')},
+        h('span',{class:'lt'}, h('b',{},'收藏'), h('span',{},'練習時點星號留下的字')),
+        h('span',{class:'ls'}, S.fav.length+' 個')))
+  );
+}
 function renderVocab(){
   const v = $('#view-vocab'); v.innerHTML = '';
   let R = S.round;
@@ -1389,15 +1412,11 @@ function renderVocab(){
   if(R && !R.done && R.res.length > R.i && !V.answered){ R.i = R.res.length; if(R.i>=R.ids.length) R.done = true; }
   Clock.target = R && !R.done ? R : null;
 
-  const rv = Object.keys(S.review).length;
-  const setMode = m => { if(V.mode===m && S.round && !S.round.done) return; Speech.stop(); V.mode = m; startRound(m, m==='learn'?S.topic:null); renderVocab(); };
+  const setMode = m => { Speech.stop(); openVocab(m, m==='learn' ? 'all' : null); };
   v.append(h('div',{class:'phead'},
-    h('div',{class:'label'},'Vocabulary'),
-    h('h1',{class:'h1'},'單字'),
-    h('div',{class:'tabs',role:'tablist',style:'margin-top:12px'},
-      h('button',{type:'button',role:'tab','data-m':'learn',class:V.mode==='learn'?'on':'',onclick:()=>setMode('learn')},'學習'),
-      h('button',{type:'button',role:'tab','data-m':'review',class:V.mode==='review'?'on':'',onclick:()=>setMode('review')},'待複習', h('span',{class:'count'}, String(rv))),
-      h('button',{type:'button',role:'tab','data-m':'fav',class:V.mode==='fav'?'on':'',onclick:()=>setMode('fav')},'收藏', h('span',{class:'count'}, String(S.fav.length))))));
+    h('a',{class:'back',href:'#vocab',html:ICON.back+'<span>單字分類</span>'}),
+    h('div',{class:'label',style:'margin-top:8px'},'Vocabulary'),
+    h('h1',{class:'h1'}, R ? VOCAB_LABEL(R) : (V.mode==='review' ? '待複習' : '收藏'))));
 
   if(!R){
     const msg = V.mode==='review'
@@ -1418,13 +1437,6 @@ function renderVocab(){
     h('div',{class:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':R.ids.length,'aria-valuenow':R.res.length,'aria-label':'這一組的進度'},
       h('i',{style:'width:'+Math.round(R.res.length/R.ids.length*100)+'%'})),
     h('span',{class:'pc'}, Math.min(R.i+1,R.ids.length)+' / '+R.ids.length));
-  if(R.mode==='learn'){
-    const sel = h('select',{'aria-label':'選擇主題',onchange:e=>{ Speech.stop(); startRound('learn', e.target.value); renderVocab(); }},
-      h('option',{value:'all'},'全部主題'),
-      TOPICS.map(t=>h('option',{value:t.id}, t.name+'　'+WORDS.filter(x=>x.t===t.id).filter(x=>isMastered(x.id)).length+'/6')));
-    sel.value = R.topic;
-    prog.append(h('label',{class:'topic-select'}, sel, h('span',{html:ICON.down})));
-  }
   v.append(prog);
 
   const card = h('div',{class:'wcard'},
@@ -1435,7 +1447,7 @@ function renderVocab(){
       h('div',{class:'word',lang:'en'}, w.w),
       ibtn('speaker','播放 '+w.w+' 的發音', ()=>say(w.w))),
     h('div',{class:'phon'}, V.answered ? [h('span',{},w.pos+'　'), h('span',{class:'ipa'}, w.ipa)] : ''),
-    h('p',{class:'ask'}, V.answered ? '你的選擇' : '這個字是什麼意思？先猜猜看。'),
+    h('p',{class:'ask'}, V.answered ? (V.choice===w.zh ? '答對了。綠色是正確答案。' : '答錯了：綠色是正確答案，紅色是你選的。') : '這個字是什麼意思？先猜猜看。'),
     h('div',{class:'opts'}, V.opts.map((o,i)=>{
       let cls = 'opt';
       if(V.answered){ if(o===w.zh) cls+=' right'; else if(o===V.choice) cls+=' wrong'; }
@@ -1496,7 +1508,7 @@ function renderVocabDone(v, R){
         R.mode==='review' && rv
           ? h('button',{type:'button',class:'btn grow',onclick:()=>{ startRound('review'); renderVocab(); window.scrollTo(0,0); },html:'<span>繼續複習（'+rv+'）</span>'})
           : h('button',{type:'button',class:'btn grow',onclick:()=>{ V.mode='learn'; startRound('learn', R.mode==='learn'?R.topic:S.topic); renderVocab(); window.scrollTo(0,0); },html:'<span>再學 6 個字</span>'+ICON.arrow}),
-        h('a',{class:'btn secondary',href:'#listen'},'去聽一篇')))
+        h('a',{class:'btn secondary',href:'#vocab'},'換個主題')))
   ));
 }
 
@@ -1521,13 +1533,22 @@ function renderListenList(){
     d && !d.graded && Object.keys(d.answers).length
       ? h('a',{class:'resume',href:'#listen/'+d.pid}, h('div',{}, h('b',{},'繼續上次：'+PBY[d.pid].zh), h('span',{},'已作答 '+Object.keys(d.answers).length+' / '+PBY[d.pid].q.length+' 題')), h('span',{html:ICON.chev}))
       : '',
-    h('div',{class:'rows'}, PASSAGES.map((p,i)=>{
-      const r = S.passages[p.id];
-      return h('a',{class:'lrow',href:'#listen/'+p.id},
-        h('span',{class:'ln'}, String(i+1).padStart(2,'0')),
-        h('span',{class:'lt'}, h('b',{lang:'en'}, p.title), h('span',{}, p.zh+'・'+LEVELS[p.lv]+'・'+p.q.length+' 題')),
-        h('span',{class:'ls'+(r?' ok':'')}, r ? '最佳 '+r.best+'/'+p.q.length : '未練習'));
-    })));
+    h('button',{type:'button',class:'btn wide',id:'listen-random',style:'margin-top:16px',onclick:()=>{
+      const pool = PASSAGES.filter(p=>!S.passages[p.id]); const list = pool.length ? pool : PASSAGES;
+      location.hash = '#listen/'+list[Math.floor(Math.random()*list.length)].id; },html:'<span>隨機挑一篇</span>'+ICON.arrow}),
+    ...Object.keys(LEVELS).map(lv=>{
+      const ps = PASSAGES.filter(p=>p.lv==lv);
+      if(!ps.length) return '';
+      return h('div',{class:'cat'},
+        h('div',{class:'sec-title'}, h('span',{class:'h2'}, LEVELS[lv]), h('span',{class:'tiny'}, ps.length+' 篇')),
+        h('div',{class:'rows',style:'margin-top:0'}, ps.map(p=>{
+          const r = S.passages[p.id];
+          return h('a',{class:'lrow',href:'#listen/'+p.id},
+            h('span',{class:'ln'}, String(PASSAGES.indexOf(p)+1).padStart(2,'0')),
+            h('span',{class:'lt'}, h('b',{lang:'en'}, p.title), h('span',{}, p.zh+'・'+p.topic+'・'+p.q.length+' 題')),
+            h('span',{class:'ls'+(r?' ok':'')}, r ? '最佳 '+r.best+'/'+p.q.length : '未練習'));
+        })));
+    }));
 }
 function lPlayToggle(){
   const p = PBY[L.pid];
@@ -1764,6 +1785,7 @@ RENDER.speak = function(tid){
     renderSpeakDetail();
   } else renderSpeakList();
 };
+const SPEAK_PARTS = [['Part 1','日常簡答'],['Part 2','個人陳述 1–2 分鐘'],['Part 3','延伸討論']];
 function renderSpeakList(){
   const v = $('#view-speak'); v.innerHTML = '';
   const d = SD();
@@ -1773,13 +1795,21 @@ function renderSpeakList(){
     d && !d.done && (d.step>1 || d.b>0)
       ? h('a',{class:'resume',href:'#speak/'+d.tid}, h('div',{}, h('b',{},'繼續上次：'+TBY[d.tid].zh), h('span',{},'進行到「'+STEP_NAMES[d.step-1]+'」')), h('span',{html:ICON.chev}))
       : '',
-    h('div',{class:'rows'}, TASKS.map(t=>{
-      const r = S.speaking[t.id] || {max:0};
-      return h('a',{class:'lrow',href:'#speak/'+t.id},
-        h('span',{class:'ln',style:'font-size:14px;font-family:var(--sans);font-weight:600;letter-spacing:.04em'}, t.part.replace('Part ','P')),
-        h('span',{class:'lt'}, h('b',{lang:'en'}, t.q), h('span',{}, t.part+'・'+t.zh)),
-        h('span',{class:'ls'+(r.max>=4?' ok':'')}, r.max>=4 ? '已完成' : r.max ? '練到第 '+(r.max+1)+' 步' : '未練習'));
-    })));
+    h('button',{type:'button',class:'btn wide',id:'speak-random',style:'margin-top:16px',onclick:()=>{
+      const pool = TASKS.filter(t=>!(S.speaking[t.id] && S.speaking[t.id].max>=4)); const list = pool.length ? pool : TASKS;
+      location.hash = '#speak/'+list[Math.floor(Math.random()*list.length)].id; },html:'<span>隨機挑一題</span>'+ICON.arrow}),
+    ...SPEAK_PARTS.map(([part, desc])=>{
+      const ts = TASKS.filter(t=>t.part===part);
+      if(!ts.length) return '';
+      return h('div',{class:'cat'},
+        h('div',{class:'sec-title'}, h('span',{class:'h2'}, part), h('span',{class:'tiny'}, desc)),
+        h('div',{class:'rows',style:'margin-top:0'}, ts.map(t=>{
+          const r = S.speaking[t.id] || {max:0};
+          return h('a',{class:'lrow',href:'#speak/'+t.id},
+            h('span',{class:'lt'}, h('b',{lang:'en'}, t.q), h('span',{}, t.zh)),
+            h('span',{class:'ls'+(r.max>=4?' ok':'')}, r.max>=4 ? '已完成' : r.max ? '練到第 '+(r.max+1)+' 步' : '未練習'));
+        })));
+    }));
 }
 function goStep(n){
   const d = SD();
@@ -1931,6 +1961,52 @@ function renderSpeakDone(v, t, d){
 /* =========================================================
    資料來源
    ========================================================= */
+/* =========================================================
+   進度（集中瀏覽自己的累積與成果）
+   ========================================================= */
+RENDER.progress = function(){
+  const v = $('#view-progress'); v.innerHTML = '';
+  const wp = wordsPracticed(), pd = passagesDone(), td = tasksDone();
+  const mins = Math.floor(S.stats.seconds/60);
+  const anyData = wp || pd || td || S.stats.seconds >= 30;
+  const rv = Object.keys(S.review).length;
+  const mastered = WORDS.filter(w=>isMastered(w.id)).length;
+  v.append(
+    h('div',{class:'phead'}, h('div',{class:'label'},'Progress'), h('h1',{class:'h1'},'我的進度'),
+      h('p',{class:'sub'},'所有紀錄只存在這台裝置的瀏覽器。')),
+    anyData
+      ? h('div',{class:'stats'},
+          h('div',{class:'stat'}, h('b',{}, String(wp)), h('span',{},'練習過的字')),
+          h('div',{class:'stat'}, h('b',{}, String(pd)), h('span',{},'聽讀完成')),
+          h('div',{class:'stat'}, h('b',{}, String(td)), h('span',{},'口說完成')),
+          h('div',{class:'stat'}, h('b',{}, String(mins)), h('span',{},'練習分鐘')))
+      : h('p',{class:'empty-note'},'完成第一次練習後，這裡會記下你累積的字數、篇數與練習時間。'),
+    h('div',{class:'sec-title'}, h('span',{class:'h2'},'單字'), h('span',{class:'tiny'},'已掌握 '+mastered+' / '+WORDS.length+'・待複習 '+rv+'・收藏 '+S.fav.length)),
+    h('div',{class:'topic-list'}, TOPICS.map(t=>{
+      const ids = WORDS.filter(w=>w.t===t.id).map(w=>w.id);
+      const m = ids.filter(isMastered).length;
+      return h('button',{type:'button',class:'topic-row',onclick:()=>openVocab('learn', t.id)},
+        h('div',{class:'tr-top'}, h('b',{style:'font-weight:500'}, t.name), h('span',{}, m+' / '+ids.length)),
+        h('div',{class:'bar'}, h('i',{style:'width:'+Math.round(m/ids.length*100)+'%'})));
+    })),
+    h('div',{class:'sec-title'}, h('span',{class:'h2'},'聽讀'), h('span',{class:'tiny'},'完成 '+pd+' / '+PASSAGES.length)),
+    h('div',{class:'rows',style:'margin-top:0'}, PASSAGES.map(p=>{
+      const r = S.passages[p.id];
+      return h('a',{class:'lrow',href:'#listen/'+p.id},
+        h('span',{class:'lt'}, h('b',{}, p.zh), h('span',{}, LEVELS[p.lv]+'・'+p.topic)),
+        h('span',{class:'ls'+(r?' ok':'')}, r ? '最佳 '+r.best+'/'+p.q.length : '未練習'));
+    })),
+    h('div',{class:'sec-title'}, h('span',{class:'h2'},'口說'), h('span',{class:'tiny'},'完成 '+td+' / '+TASKS.length)),
+    h('div',{class:'rows',style:'margin-top:0'}, TASKS.map(t=>{
+      const r = S.speaking[t.id] || {max:0};
+      return h('a',{class:'lrow',href:'#speak/'+t.id},
+        h('span',{class:'lt'}, h('b',{}, t.zh), h('span',{}, t.part)),
+        h('span',{class:'ls'+(r.max>=4?' ok':'')}, r.max>=4 ? '已完成' : r.max ? '練到第 '+(r.max+1)+' 步' : '未練習'));
+    })),
+    h('div',{class:'foot'}, h('a',{href:'#sources'},'教材與資料來源'), h('span',{}, storageOK ? '' : '⚠ 目前無法儲存學習紀錄'))
+  );
+};
+
 RENDER.sources = function(){
   const v = $('#view-sources'); v.innerHTML = '';
   const src = [
